@@ -88,6 +88,8 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 .btn:active{transform:scale(.97);opacity:.9}
 #start{margin-top:clamp(32px,5.5vh,46px)}
 .foot{font-size:11px;letter-spacing:.08em;color:var(--muted);margin:clamp(20px,3.4vh,28px) 0 0}
+.sym{color:var(--accent);font-style:normal;opacity:.85;letter-spacing:0}
+.opening-sym{font-size:11px;letter-spacing:.5em;color:var(--accent);opacity:.6;margin:0 0 24px;text-align:center}
 
 /* ---------- quiz ---------- */
 #quiz{flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom))}
@@ -254,7 +256,7 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
       </defs>
     </svg>
   </div>
-  <p class="eyebrow">仅你可见</p>
+  <p class="eyebrow"><span class="sym">✦</span> 仅你可见 <span class="sym">✦</span></p>
   <h1>专属心理测试</h1>
   <p class="lead">三十七个很小的瞬间。<br>没有标准答案，也不会被谁看到。</p>
   <button class="btn" id="start">开始</button>
@@ -288,13 +290,13 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 
 <section id="result" class="page">
   <div class="res-top">
-    <p class="eyebrow">你的结果</p>
+    <p class="eyebrow"><span class="sym">✦</span> 你的结果 <span class="sym">✦</span></p>
     <h2 class="type-name">晚风型</h2>
-    <p class="type-sub">INFP · 高敏感</p>
+    <p class="type-sub"><span class="sym">✦</span> 高敏感 · 人格分析报告</p>
     <p class="type-line">你把世界调成静音。<br>不是听不见，是听见的太多。</p>
     <div class="rings" id="rings"></div>
     <button class="btn" id="toReport">往下读</button>
-    <p class="res-note">慢慢看。不用一次读完。</p>
+    <p class="res-note"><span class="sym">☾</span> 慢慢看。不用一次读完。 <span class="sym">☾</span></p>
   </div>
 </section>
 
@@ -310,7 +312,7 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 <div id="game">
   <div class="lamp"></div>
   <div class="game-head">
-    <span>凌晨的便利店</span>
+    <span><span class="sym">☾</span> 凌晨的便利店</span>
     <button id="gameClose">×</button>
   </div>
   <div class="game-stage">
@@ -384,7 +386,7 @@ const qwrap = $("#qwrap"), qtext = $("#qtext"), opts = $("#opts"),
 
 function renderQ(){
   const q = Q[idx];
-  qtag.textContent = "第 " + (idx + 1) + " 个瞬间";
+  qtag.textContent = "✦  第 " + (idx + 1) + " 个瞬间";
   qtext.textContent = q.q;
   opts.innerHTML = q.o.map((t,i) =>
     '<button class="opt" data-i="' + i + '">' +
@@ -576,7 +578,7 @@ const CHAPTERS = [
 
 function chapterHTML(c, i){
   return '<section class="chapter fade">' +
-    '<p class="ch-no">' + c.n + '</p>' +
+    '<p class="ch-no">✦&nbsp;&nbsp;' + c.n + '</p>' +
     '<h2>' + c.t + '</h2>' +
     c.p.map(x => '<p>' + x + '</p>').join("") +
     '<div class="mark">' + ICONS[c.icon] + '<i></i></div>' +
@@ -590,6 +592,7 @@ function buildReport(){
   const inner = $("#repInner");
   inner.innerHTML =
     '<div class="opening fade">' +
+      '<p class="opening-sym">✦   ✧   ✦</p>' +
       '<p>你答完的那一刻，这些话才成立。</p>' +
       '<p>下面这些，不是结论。是一些你大概知道、但一直没人替你说出来的事。</p>' +
     '</div>' +
@@ -598,16 +601,16 @@ function buildReport(){
       '<p class="big">你可以慢慢来。</p>' +
       '<p>你不用变得开朗。不用变得不敏感。不用把「没事」换成「我有事」。</p>' +
       '<p>一天一厘米，也是最厉害的。</p>' +
-      '<p class="seen">这份报告，其实仅你可见。</p>' +
+      '<p class="seen"><span class="sym">☾</span> 这份报告，其实仅你可见 <span class="sym">☾</span></p>' +
     '</div>' +
     '<div class="letter fade" id="letter">' +
       '<svg viewBox="0 0 64 48"><rect x="3" y="4" width="58" height="40" rx="5"/><path d="M4 7l28 21L60 7"/></svg>' +
       '<h3>这里还有一页</h3>' +
-      '<p>不是报告。</p>' +
+      '<p><span class="sym">✦</span> 不是报告。</p>' +
       '<p>是有人托我带给你的。</p>' +
       '<button class="btn" id="openLetter">拆开</button>' +
     '</div>' +
-    '<p class="foot-note">只在此刻存在</p>';
+    '<p class="foot-note">·  只在此刻存在  ·</p>';
 
   $("#openLetter").addEventListener("click", () => {
     $("#game").classList.add("on");
@@ -754,7 +757,7 @@ function showReward(){
   choices.style.display = "none";
   choices.innerHTML = '<div class="reward">' +
     '<p class="ending">你喝完最后一口牛奶。<br>猫说：「欢迎下次光临。」<br>（虽然它已经睡着了。）</p>' +
-    '<p class="eyebrow">通关奖励</p>' +
+    '<p class="eyebrow"><span class="sym">✦</span> 通关奖励</p>' +
     '<h3>给芝士片</h3>' +
     '<p>辛苦啦。<br>最近有点累了吧。<br>我其实都看见啦。</p>' +
     '<p>慢慢来。<br>我会像便利店门口的灯一样，照着你回家。<br>害怕的时候、天黑的时候，别担心。<br>回头看看，我就在那儿站着。</p>' +

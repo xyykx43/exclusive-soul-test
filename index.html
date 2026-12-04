@@ -237,6 +237,7 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 .game-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 22px 0;font-size:11.5px;letter-spacing:.2em;color:rgba(240,229,213,.4)}
 #gameClose{font-size:24px;line-height:1;color:rgba(240,229,213,.45);width:36px;height:36px}
 .game-stage{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:580px;margin:0 auto;padding:0 28px calc(26px + env(safe-area-inset-bottom))}
+.game-stage.reward-mode{justify-content:flex-start;overflow-y:auto;padding-top:34px;padding-bottom:40px}
 .scene-text{font-family:var(--serif);font-size:18.5px;line-height:2;letter-spacing:.03em;color:#efe4d3;min-height:8em;white-space:pre-wrap}
 .scene-text .cursor{display:inline-block;width:1px;height:1.05em;background:rgba(239,228,211,.55);vertical-align:-.16em;margin-left:2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -255,6 +256,7 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 .reward h3{font-family:var(--serif);font-size:30px;font-weight:400;margin:0 0 18px;letter-spacing:.08em;color:#f6ecdc}
 .reward p{font-size:15px;line-height:2.05;color:#d3c6b4;margin:0 0 .85em}
 .reward .kaomoji{font-size:13px;color:rgba(239,228,211,.45);letter-spacing:.1em;margin:16px 0 0}
+.reward .gift-img{display:block;width:100%;max-width:250px;margin:18px auto 20px;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
 .reward .btn{background:#f0e5d5;color:#241c16;margin-top:22px;min-width:148px}
 .reward .after{font-size:11px;color:rgba(239,228,211,.35);margin-top:12px}
 .reward .pyq{font-size:10.5px;color:rgba(239,228,211,.28);margin:20px 0 0;letter-spacing:.06em}
@@ -367,7 +369,7 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 <div id="game">
   <div class="lamp"></div>
   <div class="game-head">
-    <span><span class="sym">☾</span> 凌晨的便利店</span>
+    <span><span class="sym">☾</span> 晚点七世</span>
     <button id="gameClose">×</button>
   </div>
   <div class="game-stage">
@@ -781,35 +783,43 @@ $("#sound").addEventListener("click", () => {
 /* ---------- game ---------- */
 const SCENES = {
   start: {
-    text:"凌晨 1:12。\n你在便利店热一杯牛奶。\n\n门口进来一个男人，灰外套，头发被风吹得有点乱。\n他买了两份关东煮，把其中一份放在你旁边的桌上。\n\n「多买了一份。」\n他说完，就坐到窗边去了。",
+    text:"你在一座没有名字的车站。\n广播说：开往人间的列车，晚点七世。\n\n你低头看票。日期是今天，年份是空的。",
     choices:[
-      {t:"说谢谢", say:"你说谢谢。他点点头，没再说话。\n\n萝卜在碗里小声说：\n我今天不想被吃掉。\n\n你假装没听见。", next:"cat"},
-      {t:"假装没看见", say:"你低头继续等牛奶。\n\n他把筷子摆好，推到你手边。\n「不吃会凉。」", next:"cat"},
-      {t:"问他为什么", say:"你问他为什么。\n\n他说：「一个人吃，两份也是吃。」\n\n听起来像借口。", next:"cat"}
+      {t:"在长椅上坐下", say:"你坐下。长椅的另一头已经坐了一个人。\n灰外套，手里捏着两张票。\n\n他把其中一张推过来：\n「多买了一张。」", next:"clock"},
+      {t:"去广播室看看", say:"门开着，里面没有人。\n只有一只猫在打瞌睡。\n\n它睁开一只眼：\n「别问了，我也刚来。」", next:"clock"},
+      {t:"看时刻表", say:"时刻表上只有一行字：\n晚点。\n\n背面有人用铅笔写：\n第七次，还是没赶上。", next:"clock"}
     ]
   },
-  cat: {
-    text:"收银台的猫睁开一只眼：\n「欢迎光临。牛奶要加热吗？」",
+  clock: {
+    text:"候车室的钟在倒着走。\n\n猫站长打着哈欠说：\n「本站不支持改签，也不支持后悔。」",
     choices:[
-      {t:"要，热一点", say:"「好。」\n猫打了个哈欠，用尾巴按下按钮。", next:"song"},
-      {t:"不用，谢谢", say:"「那给你多一张纸巾。」\n猫说。", next:"song"},
-      {t:"你是谁？", say:"「店长。」\n猫说，「今天代班。」", next:"song"}
+      {t:"问它这是哪", say:"「第七世。」猫说。\n「前六世你都问过。」", next:"soup"},
+      {t:"看手里的票", say:"票上写着：\n终点，人间。乘客，你。座位，靠窗。", next:"soup"},
+      {t:"问他等谁", say:"他说：\n「等一个每次都坐过站的人。」", next:"soup"}
     ]
   },
-  song: {
-    text:"微波炉开始放一首很慢的歌。\n\n男人问你：\n「如果今晚可以带走一样东西，你带什么？」",
+  soup: {
+    text:"广播响了：\n『请携带前世记忆的旅客，到三号窗口办理遗忘。』\n\n三号窗口排着队。\n孟婆在卖芋泥波波，去冰三分糖。",
     choices:[
-      {t:"这杯热牛奶", say:"他说：「好。要趁热。」", next:"leave"},
-      {t:"这首歌", say:"他说：「它已经在你这里了。」", next:"leave"},
-      {t:"一个不用解释的晚上", say:"他看了你一会儿，说：\n「这个可以。」", next:"leave"}
+      {t:"去排队", say:"队伍很长。\n前面的人都在讨论要不要少放一点糖。", next:"scarf"},
+      {t:"站在原地", say:"孟婆看了你一眼，说：\n「今天不喝也行。」", next:"scarf"},
+      {t:"问她好不好喝", say:"「第七版配方了。」孟婆说。\n「喝完记不得，但血糖记得。」", next:"scarf"}
     ]
   },
-  leave: {
-    text:"男人起身，把一张券放在桌上。\n\n「她怕冷。牛奶要趁热。」",
+  scarf: {
+    text:"男人把围巾放在你旁边的座位上。\n「她怕冷。」\n\n他说完，就去看时刻表了。",
     choices:[
-      {t:"叫住他", say:"他回头，笑了一下。\n「下次吧。」", next:"end"},
-      {t:"收下券", say:"券上写：\n有效期很长，别急。", next:"end"},
-      {t:"看窗外", say:"窗外什么都没有。\n只有一盏路灯，亮着。", next:"end"}
+      {t:"拿起围巾", say:"围巾上有很淡的皂角味，\n像晒过太阳。", next:"train"},
+      {t:"问他冷不冷", say:"他说：「我不冷。\n我等习惯了。」", next:"train"},
+      {t:"看时刻表", say:"时刻表的背面有人用铅笔写：\n第七次，还是没赶上。", next:"train"}
+    ]
+  },
+  train: {
+    text:"广播：\n『开往人间的列车，现在进站。』\n\n站台尽头亮起一盏灯。\n男人站起来，把两张票都塞进你手里。",
+    choices:[
+      {t:"问他怎么办", say:"他说：「我认得路。\n下一世，我走快一点。」", next:"end"},
+      {t:"把票还他一张", say:"他愣了一下，笑了：\n「行。那这次，换你等我。」", next:"end"},
+      {t:"先上车", say:"你上了车。\n回头看见他还站在原地，\n像一盏没关的灯。", next:"end"}
     ]
   }
 };
@@ -850,6 +860,8 @@ function typeInto(el, text, done){
 }
 
 function startGame(){
+  const stage = document.querySelector('.game-stage');
+  if (stage) stage.classList.remove('reward-mode');
   sceneText.style.display = "";
   sceneText.textContent = "";
   choices.style.marginTop = "";
@@ -897,18 +909,21 @@ choices.addEventListener("click", e => {
 
 function showReward(){
   curScene = null;
+  const stage = document.querySelector('.game-stage');
+  if (stage) stage.classList.add('reward-mode');
   if (typer) { clearInterval(typer); typer = null; }
   sceneText.style.display = "none";
   choices.style.display = "none";
   choices.innerHTML = '<div class="reward">' +
-    '<p class="ending">你喝完最后一口牛奶。<br>猫说：「欢迎下次光临。」<br>（虽然它已经睡着了。）</p>' +
-    '<p class="eyebrow"><span class="sym">✦</span> 通关奖励</p>' +
-    '<h3>给芝士片</h3>' +
-    '<p>辛苦啦。<br>最近有点累了吧。<br>我其实都看见啦。</p>' +
-    '<p>慢慢来。<br>我会像便利店门口的灯一样，照着你回家。<br>害怕的时候、天黑的时候，别担心。<br>回头看看，我就在那儿站着。</p>' +
-    '<p class="kaomoji">( ˘ω˘ )</p>' +
+    '<p class="ending">列车开动。<br>窗外慢慢后退。<br><br>你低头，票的背面多了一行字：<br>『第七世，还是没有好好告别。』<br><br>——但这一次，你记住了他的外套是灰色的。</p>' +
+    '<p class="eyebrow"><span class="sym">✦</span> 通关奖励 <span class="sym">✦</span></p>' +
+    '<h3>魔法小蛋糕</h3>' +
+    '<img class="gift-img" src="gift.jpg" alt="魔法小蛋糕">' +
+    '<p>这一世，换我等你。<br>不用急。<br>你慢慢来，我慢慢等。<br>下一班车，我还站在这里。</p>' +
+    '<p>保存这张图。<br>打开抖音，扫一扫。<br>有一块蛋糕，在等你。</p>' +
+    '<p class="kaomoji">( ˘ω˘ ) ˚ ✧</p>' +
     '<button class="btn" id="claim">收下</button>' +
-    '<p class="after" id="after">券还在路上，之后发给你。</p>' +
+    '<p class="after" id="after">票根：有效期，七世。</p>' +
     '<p class="pyq">对了，这条朋友圈，仅你可见呀。</p>' +
   '</div>';
   choices.style.display = "flex";

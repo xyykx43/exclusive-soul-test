@@ -90,6 +90,7 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 .btn:active{transform:scale(.97);opacity:.9}
 #start{margin-top:clamp(32px,5.5vh,46px)}
 .foot{font-size:11px;letter-spacing:.08em;color:var(--muted);margin:clamp(20px,3.4vh,28px) 0 0}
+.privacy{display:block;margin-top:9px;font-size:10px;line-height:1.9;letter-spacing:.02em;color:var(--muted);opacity:.8}
 #sound{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:12;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;line-height:1;opacity:.45;transition:opacity .4s}
 #sound:active{opacity:.9}
 .sym{color:var(--accent);font-style:normal;opacity:.85;letter-spacing:0}
@@ -256,7 +257,11 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 .reward h3{font-family:var(--serif);font-size:30px;font-weight:400;margin:0 0 18px;letter-spacing:.08em;color:#f6ecdc}
 .reward p{font-size:15px;line-height:2.05;color:#d3c6b4;margin:0 0 .85em}
 .reward .kaomoji{font-size:13px;color:rgba(239,228,211,.45);letter-spacing:.1em;margin:16px 0 0}
-.reward .gift-img{display:block;width:100%;max-width:250px;margin:18px auto 20px;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.gift-wrap{display:none;max-width:250px;margin:22px auto 0}
+.gift-wrap.show{display:block;animation:giftIn .9s var(--ease) both}
+.gift-wrap img{display:block;width:100%;border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.gift-hint{font-size:11px;line-height:1.8;color:rgba(239,228,211,.45);text-align:center;margin:12px 0 0}
+@keyframes giftIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .reward .btn{background:#f0e5d5;color:#241c16;margin-top:22px;min-width:148px}
 .reward .after{font-size:11px;color:rgba(239,228,211,.35);margin-top:12px}
 .reward .pyq{font-size:10.5px;color:rgba(239,228,211,.28);margin:20px 0 0;letter-spacing:.06em}
@@ -301,7 +306,7 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
   <h1>专属心理测试</h1>
   <p class="lead">三十七个很小的瞬间。<br>没有标准答案。<br>也不会有人看到你的选择。</p>
   <button class="btn" id="start">开始</button>
-  <p class="foot">约 3 分钟 · 不必一次做完</p>
+  <p class="foot">约 3 分钟 · 不必一次做完<br><span class="privacy">你的选择只留在本机，不会上传，也没有人能看到。</span></p>
 </section>
 
 <section id="quiz" class="page">
@@ -339,7 +344,7 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
     <p class="type-line">你不是不合群。<br>你只是需要一个人，<br>先把自己放下来。</p>
     <div class="rings" id="rings"></div>
     <button class="btn" id="toReport">往下读</button>
-    <p class="res-note"><span class="sym">☾</span> 慢慢看。不用一次读完。 <span class="sym">☾</span></p>
+    <p class="res-note">你的答案没有上传，也没有人看得到。</p>
   </div>
 </section>
 
@@ -918,11 +923,10 @@ function showReward(){
     '<p class="ending">列车开动。<br>窗外慢慢后退。<br><br>你低头，票的背面多了一行字：<br>『第七世，还是没有好好告别。』<br><br>——但这一次，你记住了他的外套是灰色的。</p>' +
     '<p class="eyebrow"><span class="sym">✦</span> 通关奖励 <span class="sym">✦</span></p>' +
     '<h3>魔法小蛋糕</h3>' +
-    '<img class="gift-img" src="gift.jpg" alt="魔法小蛋糕">' +
     '<p>这一世，换我等你。<br>不用急。<br>你慢慢来，我慢慢等。<br>下一班车，我还站在这里。</p>' +
-    '<p>保存这张图。<br>打开抖音，扫一扫。<br>有一块蛋糕，在等你。</p>' +
-    '<p class="kaomoji">( ˘ω˘ ) ˚ ✧</p>' +
     '<button class="btn" id="claim">收下</button>' +
+    '<div class="gift-wrap" id="giftWrap"><img src="gift.jpg" alt="魔法小蛋糕"><p class="gift-hint">保存这张图，打开抖音扫一扫。</p></div>' +
+    '<p class="kaomoji">( ˘ω˘ ) ˚ ✧</p>' +
     '<p class="after" id="after">票根：有效期，七世。</p>' +
     '<p class="pyq">对了，这条朋友圈，仅你可见呀。</p>' +
   '</div>';
@@ -931,10 +935,14 @@ function showReward(){
   const claim = document.getElementById("claim");
   claim.addEventListener("click", () => {
     if (GIFT_URL) { location.href = GIFT_URL; return; }
+    const wrap = document.getElementById("giftWrap");
+    if (wrap) {
+      wrap.classList.add("show");
+      setTimeout(() => { if (wrap.scrollIntoView) wrap.scrollIntoView({behavior:"smooth", block:"center"}); }, 120);
+    }
     claim.textContent = "已收下";
     claim.disabled = true;
     claim.style.opacity = ".55";
-    document.getElementById("after").textContent = "券之后发给你。";
   });
 }
 

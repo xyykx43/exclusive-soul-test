@@ -21,6 +21,7 @@
   --line:rgba(120,100,82,.14);
   --accent:#c08a72;
   --accent-soft:#f0ded3;
+  --art-fill:#f5e0d4;
   --sage:#a9b5a2;
   --btn:#6b5547;
   --btn-ink:#fdf7ee;
@@ -46,6 +47,7 @@
     --line:rgba(244,234,217,.1);
     --accent:#d9a58c;
     --accent-soft:#2c231d;
+    --art-fill:#3b2c23;
     --sage:#93a08c;
     --btn:#e8d8c4;
     --btn-ink:#241c16;
@@ -88,6 +90,8 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 .btn:active{transform:scale(.97);opacity:.9}
 #start{margin-top:clamp(32px,5.5vh,46px)}
 .foot{font-size:11px;letter-spacing:.08em;color:var(--muted);margin:clamp(20px,3.4vh,28px) 0 0}
+#sound{position:fixed;right:16px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:12;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:13px;line-height:1;opacity:.45;transition:opacity .4s}
+#sound:active{opacity:.9}
 .sym{color:var(--accent);font-style:normal;opacity:.85;letter-spacing:0}
 .opening-sym{font-size:11px;letter-spacing:.5em;color:var(--accent);opacity:.6;margin:0 0 24px;text-align:center}
 
@@ -122,11 +126,13 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 #prev{font-size:13px;color:var(--muted);padding:8px 0;opacity:0;pointer-events:none;transition:opacity .3s}
 #prev.show{opacity:1;pointer-events:auto}
 .qfoot span{font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+.qfoot .chars{font-size:9px;letter-spacing:.08em;color:var(--muted);opacity:.42;max-width:72%;text-align:right;line-height:1.55;word-break:break-all;font-weight:400}
 
 /* ---------- loading ---------- */
 #loading{align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:16px;background:radial-gradient(80% 50% at 50% 40%,var(--bg2),var(--bg))}
 .loading-txt{font-family:var(--serif);font-size:18px;color:var(--ink);letter-spacing:.05em}
 .loading-sub{font-size:11.5px;color:var(--muted);letter-spacing:.1em}
+.loading-chars{font-size:9px;letter-spacing:.1em;color:var(--muted);opacity:.55;max-width:330px;line-height:1.9;word-break:break-all;text-align:center;margin:22px 0 0}
 .pulse{display:flex;gap:6px;margin-top:8px}
 .pulse i{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.3;animation:pulse 1.3s ease-in-out infinite}
 .pulse i:nth-child(2){animation-delay:.16s}
@@ -193,14 +199,35 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 .final p{font-size:16.5px;line-height:2.05;color:var(--ink2);margin:0 0 1.05em}
 .final .seen{text-align:center;font-size:12px;letter-spacing:.16em;color:var(--muted);margin:38px 0 0}
 
-/* letter */
-.letter{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px 26px 30px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:transform .8s var(--ease),box-shadow .8s var(--ease)}
-.letter:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(120,94,70,.12)}
-.letter::before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 0%,var(--accent-soft),transparent 70%);opacity:.55;pointer-events:none}
-.letter svg{width:64px;height:48px;margin:0 auto 18px;display:block;stroke:var(--accent);fill:none;stroke-width:1.2;position:relative}
-.letter h3{font-family:var(--serif);font-size:22px;font-weight:400;letter-spacing:.08em;margin:0 0 10px;position:relative}
-.letter p{font-size:13px;line-height:1.9;color:var(--muted);margin:0 0 4px;position:relative}
-.letter .btn{margin-top:22px;position:relative;background:var(--accent);color:#fff}
+/* overlay */
+.overlay{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,12,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.overlay.on{display:flex}
+.sheet-dark{width:100%;max-width:560px;background:var(--card);border-radius:28px 28px 0 0;padding:12px 24px calc(26px + env(safe-area-inset-bottom));margin:0 auto;animation:up .6s var(--ease)}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.grabber{width:36px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 20px}
+
+/* portal */
+.portal{padding:26px 0 14px;text-align:center}
+.portal-kicker{font-size:9.5px;letter-spacing:.36em;color:var(--accent);margin:0 0 22px;text-transform:uppercase}
+.moon-gate{position:relative;display:block;width:114px;height:114px;margin:0 auto;border-radius:50%}
+.moon-gate .ring{position:absolute;inset:0;border-radius:50%;border:1px dashed rgba(192,138,114,.5);animation:gateSpin 26s linear infinite}
+.moon-gate .core{position:absolute;inset:17px;border-radius:50%;background:radial-gradient(circle at 38% 32%,var(--card),var(--accent-soft) 72%);box-shadow:0 0 36px rgba(192,138,114,.3),inset -6px -8px 18px rgba(192,138,114,.12);animation:gatePulse 4.6s ease-in-out infinite}
+@keyframes gateSpin{to{transform:rotate(360deg)}}
+@keyframes gatePulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+.portal-line{font-family:var(--serif);font-size:14px;line-height:1.95;color:var(--ink2);margin:26px 0 0;letter-spacing:.03em}
+.portal-line.dim{color:var(--muted);font-size:12.5px;margin-top:6px}
+.portal-line.hint{color:var(--muted);font-size:11px;opacity:.75;margin-top:18px}
+
+/* lock */
+.lock-sheet{position:relative}
+.lock-sheet h3{font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:.06em;margin:0 0 12px}
+.lock-q{font-size:13px;color:var(--muted);margin:18px 0 0;line-height:1.8}
+.lock-sheet input{width:100%;margin:18px 0 0;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px;text-align:center;letter-spacing:.2em;outline:none}
+.lock-sheet input:focus{border-color:var(--accent)}
+.lock-sheet .btn{width:100%;margin-top:14px}
+#keyMsg{font-size:12px;color:var(--muted);margin:14px 0 0;min-height:1.5em;line-height:1.7}
+.lock-close{display:block;margin:18px auto 0;font-size:11px;letter-spacing:.1em;color:var(--muted);padding:8px 12px}
+
 .foot-note{text-align:center;font-size:10.5px;letter-spacing:.2em;color:var(--muted);opacity:.7;margin:44px 0 0}
 
 /* ---------- game ---------- */
@@ -239,6 +266,9 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
 </style>
 </head>
 <body>
+
+<audio id="bgm" loop preload="none" src="bgm.mp3"></audio>
+<button id="sound" aria-label="音乐">♪</button>
 
 <section id="cover" class="page on">
   <div class="window-art" aria-hidden="true">
@@ -287,7 +317,7 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
   </div>
   <div class="qfoot">
     <button id="prev">上一题</button>
-    <span>没有对错</span>
+    <span class="chars" id="chars"></span>
   </div>
 </section>
 
@@ -296,6 +326,7 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
   <p class="loading-sub">不用急，很快。</p>
   <div class="pulse"><i></i><i></i><i></i></div>
   <div class="loading-glow" aria-hidden="true"></div>
+  <p class="loading-chars" id="loadingChars"></p>
 </section>
 
 <section id="result" class="page">
@@ -319,6 +350,20 @@ h1{font-family:var(--serif);font-size:clamp(32px,8.6vw,40px);font-weight:400;let
   <div class="rep-inner" id="repInner"></div>
 </section>
 
+<div class="overlay" id="lock">
+  <div class="sheet-dark lock-sheet">
+    <div class="grabber"></div>
+    <p class="eyebrow">末班车 · 检票口</p>
+    <h3>这里需要一把钥匙</h3>
+    <p>右下角那些字，你留意过吗？</p>
+    <p class="lock-q">最后那个字，写在这里就好。</p>
+    <input id="keyInput" type="text" maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="一个字">
+    <button class="btn" id="keyGo">开门</button>
+    <p id="keyMsg"></p>
+    <button class="lock-close" id="lockClose">先不进去</button>
+  </div>
+</div>
+
 <div id="game">
   <div class="lamp"></div>
   <div class="game-head">
@@ -339,43 +384,43 @@ const $$ = s => Array.from(document.querySelectorAll(s));
 const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
 const Q = [
-  {q:"当外界喧嚣侵入你的内在视野，你会？", o:["向内沉潜，守住精神的边界","适度周旋，伺机退回独处的平静","暂时收起感知，隔绝外部扰动"]},
-  {q:"人群情绪沉陷时，你习惯如何自处？", o:["在静默中审视心绪，慢慢和解","寄予文字、意象这类无声载体","随感受流动，不强行压制"]},
-  {q:"周末突然空出三小时，你会？", o:["关掉手机，一个人待着","找一部看过很多遍的电影","出门走走，但不去人多的地方"]},
-  {q:"面对他人主动递来的关切，你会？", o:["审慎观察，不轻易暴露柔软内核","温和回应，但保留深层精神距离","确认安全之后，才缓缓放下心事"]},
-  {q:"藏起低落，对你而言意味着？", o:["保全自我质地，不被世俗标准同化","不愿将沉重情绪转嫁于他人","等候一个无需言语便能懂得的契机"]},
-  {q:"独处的那点空隙，你会用来？", o:["重整失衡的内在秩序","沉进只属于自己的精神旷野","与矛盾、破碎的自我安静共处"]},
-  {q:"在人群里的时候，你想逃离的是？", o:["外界加诸的期待、评价与标尺","浅层社交空洞消磨心神的寒暄","被迫扮演情绪稳定、合乎期待的角色"]},
-  {q:"情绪涌上来的时候，你会？", o:["接纳起落，承认心绪本无常","溯流内里，看清情绪背后的动因","暂且搁置，等待它自然平息"]},
-  {q:"跌到低谷的时候，你最想要的是？", o:["安静在场，不评判、不干预、不说教","给予留白，不催促你尽快复原","一份默契，读懂沉默之下的深意"]},
-  {q:"心抵到临界点，你会？", o:["停下繁杂事务，优先照料内在","完成必要责任，意识短暂抽离","卸下多余负荷，只维持最低运转"]},
-  {q:"旁人问起近况，你通常？", o:["以一句「还好」作为温和保护层","轻轻转开话题，避开情绪追问","只向极少数同频者坦诚失控状态"]},
-  {q:"不想违心迎合的时候，你会？", o:["温和立住边界，忠于内心判断","悄然退场，避开不必要的观念摩擦","直白表达，拒绝背离本心的附和"]},
-  {q:"「松」对你来说？", o:["不必为适配他人修剪自身轮廓","允许自己不必持续产出、不必发光","不被时间洪流裹挟，在缓慢里前行"]},
-  {q:"说出心底隐秘感受前，你会？", o:["审慎判断对方是否具备共情深度","等待情绪沉淀，避免冲动片面表达","很少诉说，深知言语难以还原内心"]},
-  {q:"话失去力量，不再想表达时，是因为？", o:["内心感受本就难以被语言承载","清楚多数人无法抵达你的精神维度","心力枯竭，连组织语言都成为负担"]},
-  {q:"精神底色里，你更相信？", o:["真诚与悲悯，是存在珍贵的印记","理想主义，是支撑你的内在信仰","自我完整，远比被喜爱更加重要"]},
-  {q:"如果今天的心情是一种食物，它更像？", o:["放凉了的粥","跑了气的汽水","一颗很酸的糖"]},
-  {q:"如果有人读懂了你未曾言说的沉默，你会？", o:["心神共振，千言尽在不言之中","保持审慎，慢慢交付信任","卸下防备，展露所有褶皱与脆弱"]},
-  {q:"积压的隐秘情绪，你希望？", o:["被看见，不被修正、不被说教","缓缓释放，不必一次性清空郁结","妥善安放，留给独处时慢慢消化"]},
-  {q:"有灵魂停不下来的时刻，你认同吗？", o:["认同，疲惫本就是人天然的权力","很难认同，习惯独自背负所有重量","看透镜面，信念动摇时才会溃散"]},
-  {q:"看见别人的难处时，你能看见自己吗？", o:["很难，总是优先承接别人的情绪","慢慢修习，学着向内体恤自己","始终明晰自己的渴求，看见自身伤痕"]},
-  {q:"脆弱被完全接住的那一刻，你的感觉是？", o:["长久紧绷的心，终于缓慢松弛","局促不安，不习惯被温柔正视","平静笃定，这正是长久等待的懂得"]},
-  {q:"了结漫长内耗，适合你的路径是？", o:["交付时间，在独处中完成自我和解","借文字意象，完成内在疗愈","和同频灵魂深谈，获得精神共振"]},
-  {q:"不强迫自己立刻走出低潮，你？", o:["全然认同，低谷自有它存在的意义","道理通透，内心依旧焦灼不安","更希望尽快找回内心安稳的秩序"]},
-  {q:"用外界的标尺衡量自己时，你常常？", o:["不自觉对照，陷入绵长自我否定","主动抵御，守住属于自己的价值标尺","很少在意旁人评价与世俗眼光"]},
-  {q:"急于想要变好，背后是因为？", o:["害怕停滞后，辜负心中坚守的信念","厌倦长久浸泡在沉重的情绪里","习惯向前奔赴，难以适应静止"]},
-  {q:"着意催促自己振作，常常带给你？", o:["更深的内耗，陷入持续自我拉扯","微弱驱动力，短暂推着自己前行","波澜不动，内在依旧按自己节奏流转"]},
-  {q:"变成更好的自己，对你意味着？", o:["接纳全部面相，永远忠于内在本真","习得和情绪共处，拥有自洽的力量","守住心中信念，不被现实磨去锋芒"]},
-  {q:"好的心态，需要一直维持舒展稳定吗？", o:["不必，起伏本就是心绪自然的节律","向往长久安宁，抗拒动荡不安","顺其自然，能维系多久便是多久"]},
-  {q:"慢下来休整，对你来说是？", o:["修补内在裂痕的必需","心生向往，却很难安心停下","安静闲散，反而滋生虚无惶恐"]},
-  {q:"慢一点调回状态，你愿意给自己多久？", o:["没有期限，完全跟随内心节奏","定下柔和边界，适度约束自己","盼望尽快找回内心的平衡安宁"]},
-  {q:"来日之中，你最想追寻？", o:["自洽安宁，不再和自己对抗","坚守心中信念，一步步向它靠近","一段无负担、精神同频的联结"]},
-  {q:"我想送给低谷中的自己一句话：", o:["允许停留，不必追赶远方的光亮","再静候片刻，你所相信的仍在远方","先安抚那颗敏感、负重的内核"]},
-  {q:"一段长久契合的陪伴，最重要的特质是？", o:["接纳你的全部，晦涩、清醒与破碎","保有边界，尊重你独处的精神领地","和你拥有同源的洞察与共情频率"]},
-  {q:"直到你坠入灰暗，这份陪伴会？", o:["静静等候，不催促你重新发光","取决于对方承载沉重的耐心","很少有人能够长久接住你的低落"]},
-  {q:"都过去之后，你希望自己被怎样对待？", o:["被安静地陪着，不需要解释","被温和地提醒，慢慢来","被彻底理解，连沉默一起"]},
-  {q:"在往后漫长岁月里，你心底最深的期许？", o:["永远拥有一处可以安心栖息的精神角落","依靠内在力量，抵达完整自洽","遇见可以一同奔赴精神旷野的人"]}
+  {q:"【阴】当外界喧嚣侵入你的内在视野，你会？", o:["向内沉潜，守住精神的边界","适度周旋，伺机退回独处的平静","暂时收起感知，隔绝外部扰动"]},
+  {q:"【人】人群情绪沉陷时，你习惯如何自处？", o:["在静默中审视心绪，慢慢和解","寄予文字、意象这类无声载体","随感受流动，不强行压制"]},
+  {q:"【隙】消耗你的，是哪一种内在冲突？", o:["理想愿景与现实之间的鸿沟","不自觉承载他人藏起的痛苦","反复叩问本心，怀疑真意的意义"]},
+  {q:"【期】面对他人主动递来的关切，你会？", o:["审慎观察，不轻易暴露柔软内核","温和回应，但保留深层精神距离","确认安全之后，才缓缓放下心事"]},
+  {q:"【偷】偷藏起低落，对你而言意味着？", o:["保全自我质地，不被世俗标准同化","不愿将沉重情绪转嫁于他人","等候一个无需言语便能懂得的契机"]},
+  {q:"【偷】留出独属于你的空隙，你会用来？", o:["重整失衡的内在秩序","沉进只属于自己的精神旷野","与矛盾、破碎的自我安静共处"]},
+  {q:"【晚】开人群的时候，你在逃离？", o:["外界加诸的期待、评价与标尺","浅层社交空洞消磨心神的寒暄","被迫扮演情绪稳定、合乎期待的角色"]},
+  {q:"【起】伏的情绪浪潮涌来，你倾向？", o:["接纳起落，承认心绪本无常","溯流内里，看清情绪背后的动因","暂且搁置，等待它自然平息"]},
+  {q:"【来】到低谷之中，你最渴求的支撑是？", o:["安静在场，不评判、不干预、不说教","给予留白，不催促你尽快复原","一份默契，读懂沉默之下的深意"]},
+  {q:"【累】心抵到临界点，你会？", o:["停下繁杂事务，优先照料内在","完成必要责任，意识短暂抽离","卸下多余负荷，只维持最低运转"]},
+  {q:"【判】旁人问起近况，你通常？", o:["以一句「还好」作为温和保护层","轻轻转开话题，避开情绪追问","只向极少数同频者坦诚失控状态"]},
+  {q:"【不】愿违心迎合的时候，你会？", o:["温和立住边界，忠于内心判断","悄然退场，避开不必要的观念摩擦","直白表达，拒绝背离本心的附和"]},
+  {q:"【要】「松」对你来说？", o:["不必为适配他人修剪自身轮廓","允许自己不必持续产出、不必发光","不被时间洪流裹挟，在缓慢里前行"]},
+  {q:"【说】说出心底隐秘感受前，你会？", o:["审慎判断对方是否具备共情深度","等待情绪沉淀，避免冲动片面表达","很少诉说，深知言语难以还原内心"]},
+  {q:"【话】话失去力量，不再想表达时，是因为？", o:["内心感受本就难以被语言承载","清楚多数人无法抵达你的精神维度","心力枯竭，连组织语言都成为负担"]},
+  {q:"【的】精神底色里，你更相信？", o:["真诚与悲悯，是存在珍贵的印记","理想主义，是支撑你的内在信仰","自我完整，远比被喜爱更加重要"]},
+  {q:"【你】如何看待此刻黯淡、并不完美的自己？", o:["灰暗也是我的一部分，理应接纳","这只是一段蛰伏，不是最终结局","暗自苛责，向往清醒完满的模样"]},
+  {q:"【我】如果有人读懂了你未曾言说的沉默，你会？", o:["心神共振，千言尽在不言之中","保持审慎，慢慢交付信任","卸下防备，展露所有褶皱与脆弱"]},
+  {q:"【全】积压的隐秘情绪，你希望？", o:["被看见，不被修正、不被说教","缓缓释放，不必一次性清空郁结","妥善安放，留给独处时慢慢消化"]},
+  {q:"【都会】有灵魂停不下来的时刻，你认同吗？", o:["认同，疲惫本就是人天然的权力","很难认同，习惯独自背负所有重量","看透镜面，信念动摇时才会溃散"]},
+  {q:"【看】得见他人苦难的你，能否看见自己？", o:["很难，总是优先承接别人的情绪","慢慢修习，学着向内体恤自己","始终明晰自己的渴求，看见自身伤痕"]},
+  {q:"【见】到脆弱被全然接纳的那一刻，你的感受是？", o:["长久紧绷的心，终于缓慢松弛","局促不安，不习惯被温柔正视","平静笃定，这正是长久等待的懂得"]},
+  {q:"【了】结漫长内耗，适合你的路径是？", o:["交付时间，在独处中完成自我和解","借文字意象，完成内在疗愈","和同频灵魂深谈，获得精神共振"]},
+  {q:"【不】要强迫自己立刻走出低潮，你？", o:["全然认同，低谷自有它存在的意义","道理通透，内心依旧焦灼不安","更希望尽快找回内心安稳的秩序"]},
+  {q:"【用】外界标尺衡量自己时，你常常？", o:["不自觉对照，陷入绵长自我否定","主动抵御，守住属于自己的价值标尺","很少在意旁人评价与世俗眼光"]},
+  {q:"【急】于想要变好，背后是因为？", o:["害怕停滞后，辜负心中坚守的信念","厌倦长久浸泡在沉重的情绪里","习惯向前奔赴，难以适应静止"]},
+  {q:"【着】意催促自己振作，常常带给你？", o:["更深的内耗，陷入持续自我拉扯","微弱驱动力，短暂推着自己前行","波澜不动，内在依旧按自己节奏流转"]},
+  {q:"【变】成更好的自己，对你意味着？", o:["接纳全部面相，永远忠于内在本真","习得和情绪共处，拥有自洽的力量","守住心中信念，不被现实磨去锋芒"]},
+  {q:"【好】的心态，需要一直维持舒展稳定吗？", o:["不必，起伏本就是心绪自然的节律","向往长久安宁，抗拒动荡不安","顺其自然，能维系多久便是多久"]},
+  {q:"【慢】下来休整，对你来说是？", o:["修补内在裂痕的必需","心生向往，却很难安心停下","安静闲散，反而滋生虚无惶恐"]},
+  {q:"【慢】调慢状态，你愿意给自己多久？", o:["没有期限，完全跟随内心节奏","定下柔和边界，适度约束自己","盼望尽快找回内心的平衡安宁"]},
+  {q:"【来】日之中，你最想追寻？", o:["自洽安宁，不再和自己对抗","坚守心中信念，一步步向它靠近","一段无负担、精神同频的联结"]},
+  {q:"【我】想送给低谷中的自己一句话：", o:["允许停留，不必追赶远方的光亮","再静候片刻，你所相信的仍在远方","先安抚那颗敏感、负重的内核"]},
+  {q:"【一】段长久契合的陪伴，最重要的特质是？", o:["接纳你的全部，晦涩、清醒与破碎","保有边界，尊重你独处的精神领地","和你拥有同源的洞察与共情频率"]},
+  {q:"【直】到你坠入灰暗，这份陪伴会？", o:["静静等候，不催促你重新发光","取决于对方承载沉重的耐心","很少有人能够长久接住你的低落"]},
+  {q:"【都】值得被温柔善待的，包括？", o:["敏感负重、暂时黯淡失语的你","迟疑摇摆、不够果敢坚定的你","所有不完美、不合期待的瞬间"]},
+  {q:"【在】往后漫长岁月里，你心底最深的期许？", o:["永远拥有一处可以安心栖息的精神角落","依靠内在力量，抵达完整自洽","遇见可以一同奔赴精神旷野的人"]}
 ];
 
 const ARTS = [
@@ -418,6 +463,7 @@ const ARTS = [
 '<svg viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="24" width="68" height="60" rx="8" stroke="var(--frame)" stroke-width="1.8"/><line x1="60" y1="24" x2="60" y2="84" stroke="var(--frame)" stroke-width="1.8"/><line x1="26" y1="54" x2="94" y2="54" stroke="var(--frame)" stroke-width="1.8"/><circle cx="44" cy="40" r="2" fill="var(--accent)"/><circle cx="53" cy="47" r="1.6" fill="var(--accent)" opacity=".7"/><circle cx="74" cy="37" r="2.3" fill="var(--accent)"/><path d="M86 16l6-6" stroke="var(--accent)" stroke-width="1.6" opacity=".45"/><path d="M70 66c4-6 12-6 16 0" stroke="var(--accent)" stroke-width="1.6" opacity=".35"/></svg>'
 ];
 
+const KEYS = ["那","个","偷","偷","躲","起","来","累","到","不","想","说","话","的","你","我","全","都","看","见","了","不","用","急","着","变","好","慢","慢","来","我","一","直","都","在"];
 const TOTAL = Q.length;
 let idx = 0;
 let answers = new Array(TOTAL).fill(-1);
@@ -437,6 +483,7 @@ const qwrap = $("#qwrap"), qtext = $("#qtext"), opts = $("#opts"), qart = $("#qa
 function renderQ(){
   const q = Q[idx];
   qart.innerHTML = ARTS[idx] || "";
+  $("#chars").textContent = KEYS.slice(0, idx + 1).join("");
   qtag.textContent = "✦  第 " + (idx + 1) + " 个瞬间";
   qtext.textContent = q.q;
   opts.innerHTML = q.o.map((t,i) =>
@@ -521,6 +568,7 @@ document.addEventListener("keydown", e => {
 });
 
 $("#start").addEventListener("click", () => {
+  startBGM();
   idx = 0;
   answers = new Array(TOTAL).fill(-1);
   renderQ();
@@ -566,6 +614,7 @@ function countUp(el, target, dur){
 
 function finish(){
   compute();
+  $("#loadingChars").textContent = KEYS.join("");
   go("loading");
   setTimeout(() => {
     $("#rings").innerHTML = METRICS.map(ringHTML).join("");
@@ -590,7 +639,7 @@ const ICONS = {
 };
 
 const CHAPTERS = [
-  {n:"01", icon:"moon", t:"你不太说话", scene:'<svg viewBox="0 0 200 130" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M56 76h32v24a8 8 0 0 1-8 8H64a8 8 0 0 1-8-8z" stroke="var(--cup)" stroke-width="1.8"/><path d="M88 82h7a7 7 0 0 1 0 14h-7" stroke="var(--cup)" stroke-width="1.8"/><path d="M112 76h32v24a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8z" stroke="var(--cup)" stroke-width="1.8"/><path d="M144 82h7a7 7 0 0 1 0 14h-7" stroke="var(--cup)" stroke-width="1.8"/><path d="M68 66c-2-5 2-8 0-12M122 66c-2-5 2-8 0-12" stroke="var(--cup)" stroke-width="1.7" opacity=".45" stroke-linecap="round"/><line x1="40" y1="112" x2="160" y2="112" stroke="var(--frame)" stroke-width="1.7" opacity=".6"/></svg>', p:[
+  {n:"01", icon:"moon", t:"你不太说话", scene:'<svg viewBox="0 0 200 130" fill="var(--art-fill)" stroke-linecap="round" stroke-linejoin="round"><path d="M56 76h32v24a8 8 0 0 1-8 8H64a8 8 0 0 1-8-8z" stroke="var(--cup)" stroke-width="1.8"/><path d="M88 82h7a7 7 0 0 1 0 14h-7" stroke="var(--cup)" stroke-width="1.8"/><path d="M112 76h32v24a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8z" stroke="var(--cup)" stroke-width="1.8"/><path d="M144 82h7a7 7 0 0 1 0 14h-7" stroke="var(--cup)" stroke-width="1.8"/><path d="M68 66c-2-5 2-8 0-12M122 66c-2-5 2-8 0-12" stroke="var(--cup)" stroke-width="1.7" opacity=".45" stroke-linecap="round"/><line x1="40" y1="112" x2="160" y2="112" stroke="var(--frame)" stroke-width="1.7" opacity=".6"/></svg>', p:[
     "你在人群里话不多。",
     "不是没有想法。是你常常在开口前，先替对方想了一遍：他会不会累，会不会接不住，会不会觉得你奇怪。",
     "想完，话就凉了。",
@@ -602,7 +651,7 @@ const CHAPTERS = [
     "你把自己的需要放在最后，不是因为你不需要。是因为你太清楚，别人也有自己的难处。",
     "这种体贴很轻。落在你身上，很重。"
   ]},
-  {n:"03", icon:"paper", t:"你觉得自己像一张废纸", scene:'<svg viewBox="0 0 200 150" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M74 34h52l16 16v66H74z" stroke="var(--frame)" stroke-width="1.8"/><path d="M126 34v16h16" stroke="var(--frame)" stroke-width="1.8"/><path d="M88 66h40M88 82h34M88 98h22" stroke="var(--cup)" stroke-width="1.7" opacity=".55" stroke-linecap="round"/><path d="M42 42c0 11 5 19 13 23" stroke="var(--accent)" stroke-width="1.7" opacity=".45"/><circle class="flicker" cx="42" cy="38" r="3.2" fill="var(--accent)" opacity=".55"/></svg>', p:[
+  {n:"03", icon:"paper", t:"你觉得自己像一张废纸", scene:'<svg viewBox="0 0 200 150" fill="var(--art-fill)" stroke-linecap="round" stroke-linejoin="round"><path d="M74 34h52l16 16v66H74z" stroke="var(--frame)" stroke-width="1.8"/><path d="M126 34v16h16" stroke="var(--frame)" stroke-width="1.8"/><path d="M88 66h40M88 82h34M88 98h22" stroke="var(--cup)" stroke-width="1.7" opacity=".55" stroke-linecap="round"/><path d="M42 42c0 11 5 19 13 23" stroke="var(--accent)" stroke-width="1.7" opacity=".45"/><circle class="flicker" cx="42" cy="38" r="3.2" fill="var(--accent)" opacity=".55"/></svg>', p:[
     "你偶尔会这样想。",
     "但废纸是被写满、揉皱、扔掉的。你只是还空着。",
     "空着不是废。是你还没有遇到值得落笔的事。",
@@ -614,12 +663,12 @@ const CHAPTERS = [
     "留下来的那个，会看见你话多的样子，幼稚的样子，突然笑出来的样子。",
     "你不是冷。你只是把热，留给很少的人。"
   ]},
-  {n:"05", icon:"drop", t:"你哭的时候不出声", scene:'<svg viewBox="0 0 200 150" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="18" width="108" height="96" rx="10" stroke="var(--frame)" stroke-width="1.8"/><line x1="100" y1="18" x2="100" y2="114" stroke="var(--frame)" stroke-width="1.8"/><line x1="46" y1="66" x2="154" y2="66" stroke="var(--frame)" stroke-width="1.8"/><path d="M62 32v10M78 26v14M120 34v9M138 28v13" stroke="var(--cup)" stroke-width="1.7" opacity=".5" stroke-linecap="round"/><path d="M58 84c6 0 10 4 10 9" stroke="var(--cup)" stroke-width="1.7" opacity=".35"/><rect x="30" y="118" width="140" height="6" rx="3" fill="var(--frame)" opacity=".7"/></svg>', p:[
+  {n:"05", icon:"drop", t:"你哭的时候不出声", scene:'<svg viewBox="0 0 200 150" fill="var(--art-fill)" stroke-linecap="round" stroke-linejoin="round"><rect x="46" y="18" width="108" height="96" rx="10" stroke="var(--frame)" stroke-width="1.8"/><line x1="100" y1="18" x2="100" y2="114" stroke="var(--frame)" stroke-width="1.8"/><line x1="46" y1="66" x2="154" y2="66" stroke="var(--frame)" stroke-width="1.8"/><path d="M62 32v10M78 26v14M120 34v9M138 28v13" stroke="var(--cup)" stroke-width="1.7" opacity=".5" stroke-linecap="round"/><path d="M58 84c6 0 10 4 10 9" stroke="var(--cup)" stroke-width="1.7" opacity=".35"/><rect x="30" y="118" width="140" height="6" rx="3" fill="var(--frame)" opacity=".7"/></svg>', p:[
     "一点委屈，一点压力，就够了。",
     "你会找个没人的地方，哭完洗把脸，确认眼睛不红。然后继续做那个「还好」的人。",
     "眼泪不是脆弱。是心里装的东西，太满了，总得有个出口。"
   ]},
-  {n:"06", icon:"stack", t:"你累，不是因为想太多", scene:'<svg viewBox="0 0 200 150" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M54 118c0-30 20-48 46-48s46 18 46 48" stroke="var(--cup)" stroke-width="1.6"/><path d="M66 106c-8 0-14-6-14-14" stroke="var(--cup)" stroke-width="1.8"/><path d="M82 76l-4-12 12 6M118 76l4-12-12 6" stroke="var(--cup)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="92" cy="86" r="1.6" fill="var(--cup)"/><circle cx="108" cy="86" r="1.6" fill="var(--cup)"/><line x1="46" y1="120" x2="154" y2="120" stroke="var(--frame)" stroke-width="1.7" opacity=".6"/></svg>', p:[
+  {n:"06", icon:"stack", t:"你累，不是因为想太多", scene:'<svg viewBox="0 0 200 150" fill="var(--art-fill)" stroke-linecap="round" stroke-linejoin="round"><path d="M54 118c0-30 20-48 46-48s46 18 46 48" stroke="var(--cup)" stroke-width="1.6"/><path d="M66 106c-8 0-14-6-14-14" stroke="var(--cup)" stroke-width="1.8"/><path d="M82 76l-4-12 12 6M118 76l4-12-12 6" stroke="var(--cup)" stroke-width="1.8" stroke-linejoin="round"/><circle cx="92" cy="86" r="1.6" fill="var(--cup)"/><circle cx="108" cy="86" r="1.6" fill="var(--cup)"/><line x1="46" y1="120" x2="154" y2="120" stroke="var(--frame)" stroke-width="1.7" opacity=".6"/></svg>', p:[
     "你一天里做的决定，比你以为的多。",
     "这句话要不要说，这个表情要不要收，这个人今天是不是不太高兴。",
     "每一件都很小。加起来，很重。",
@@ -653,21 +702,20 @@ function buildReport(){
       '<p class="big">你可以慢慢来。</p>' +
       '<p>你不用变得开朗。不用变得不敏感。不用把「没事」换成「我有事」。</p>' +
       '<p>一天一厘米，也是最厉害的。</p>' +
-      '<p class="seen"><span class="sym">☾</span> 这份报告，其实仅你可见 <span class="sym">☾</span></p>' +
+      '<p class="seen">看到这里，就好。</p>' +
     '</div>' +
-    '<div class="letter fade" id="letter">' +
-      '<svg viewBox="0 0 64 48"><rect x="3" y="4" width="58" height="40" rx="5"/><path d="M4 7l28 21L60 7"/></svg>' +
-      '<h3>这里还有一页</h3>' +
-      '<p><span class="sym">✦</span> 不是报告。</p>' +
-      '<p>是有人托我带给你的。</p>' +
-      '<button class="btn" id="openLetter">拆开</button>' +
+    '<div class="portal fade" id="portal">' +
+      '<p class="portal-kicker">末班车</p>' +
+      '<button class="moon-gate" id="openLetter" aria-label="进入下一段">' +
+        '<span class="ring"></span><span class="core"></span>' +
+      '</button>' +
+      '<p class="portal-line">故事到这里，本该结束了。</p>' +
+      '<p class="portal-line dim">但车站的灯还亮着。</p>' +
+      '<p class="portal-line hint">这是一个小漩涡。点一下，也许会去别的地方。</p>' +
     '</div>' +
     '<p class="foot-note">·  只在此刻存在  ·</p>';
 
-  $("#openLetter").addEventListener("click", () => {
-    $("#game").classList.add("on");
-    startGame();
-  });
+  $("#openLetter").addEventListener("click", openLock);
 
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
@@ -684,6 +732,51 @@ $("#toReport").addEventListener("click", () => {
 });
 $("#backResult").addEventListener("click", () => go("result"));
 $("#restart").addEventListener("click", () => location.reload());
+
+/* ---------- lock ---------- */
+function openLock(){
+  $("#lock").classList.add("on");
+  $("#keyMsg").textContent = "";
+  $("#keyInput").value = "";
+  setTimeout(() => { const k = $("#keyInput"); if (k) k.focus(); }, 350);
+}
+function tryKey(){
+  const v = ($("#keyInput").value || "").replace(/[\s，。、,.!?！？「」“”"'·]/g, "");
+  if (v === "在" || v === KEYS.join("")) {
+    $("#lock").classList.remove("on");
+    $("#game").classList.add("on");
+    startGame();
+  } else {
+    $("#keyMsg").textContent = "不是这个。再看看右下角，最后那个字。";
+  }
+}
+$("#keyGo").addEventListener("click", tryKey);
+$("#keyInput").addEventListener("keydown", e => { if (e.key === "Enter") tryKey(); });
+$("#lockClose").addEventListener("click", () => $("#lock").classList.remove("on"));
+
+/* ---------- music ---------- */
+const bgm = $("#bgm");
+let bgmFaded = false;
+function startBGM(){
+  try {
+    bgm.volume = 0;
+    const p = bgm.play();
+    if (p && p.then) p.then(() => {
+      if (bgmFaded) return;
+      bgmFaded = true;
+      let v = 0;
+      const id = setInterval(() => {
+        v = Math.min(0.3, v + 0.015);
+        bgm.volume = v;
+        if (v >= 0.3) clearInterval(id);
+      }, 100);
+    }).catch(() => {});
+  } catch (e) {}
+}
+$("#sound").addEventListener("click", () => {
+  if (bgm.paused) { bgm.play().catch(() => {}); $("#sound").style.opacity = ".8"; }
+  else { bgm.pause(); $("#sound").style.opacity = ".25"; }
+});
 
 /* ---------- game ---------- */
 const SCENES = {

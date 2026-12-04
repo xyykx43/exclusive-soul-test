@@ -3,739 +3,740 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#08090d">
+<meta name="theme-color" content="#f4f2ed" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f11" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="三十七个瞬间，一次不加评判的观测。">
-<title>专属心理测试 · 仅你可见</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090d'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23c3ae83' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='1.4' fill='%23c3ae83'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="三十七个很小的瞬间。没有标准答案。">
+<title>专属心理测试</title>
 <style>
 :root{
-  --bg:#08090d;
-  --bg-2:#0b0d12;
-  --ink:#e7e1d4;
-  --ink-soft:#c9c3b6;
-  --muted:#8b877d;
-  --dim:#5f5c56;
-  --faint:rgba(231,225,212,.07);
-  --gold:#c3ae83;
-  --gold-dim:rgba(195,174,131,.32);
-  --jade:#8fa8a2;
-  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC","Noto Serif CJK SC","STSong",Georgia,"Times New Roman",serif;
-  --latin:"Cormorant Garamond",Georgia,serif;
-  --mono:ui-monospace,"SFMono-Regular","Roboto Mono",Menlo,monospace;
-  --ease:cubic-bezier(.22,.61,.36,1);
-  --ease-out:cubic-bezier(.16,1,.3,1);
+  --bg:#f4f2ed;
+  --card:#ffffff;
+  --ink:#1d1d1f;
+  --ink2:#48484a;
+  --muted:#8e8e93;
+  --line:rgba(60,60,67,.1);
+  --accent:#9a8668;
+  --accent-soft:#efe9df;
+  --btn:#1d1d1f;
+  --btn-ink:#f8f6f1;
+  --shadow:0 1px 2px rgba(0,0,0,.03),0 12px 40px rgba(80,66,44,.06);
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Helvetica Neue","Noto Sans SC",sans-serif;
+  --serif:"Songti SC","New York","Noto Serif SC",Georgia,serif;
+  --ease:cubic-bezier(.32,.72,0,1);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f0f11;
+    --card:#1b1b1e;
+    --ink:#f2f2f7;
+    --ink2:#c7c7cc;
+    --muted:#8e8e93;
+    --line:rgba(255,255,255,.09);
+    --accent:#c8b79c;
+    --accent-soft:#232326;
+    --btn:#f2f2f7;
+    --btn-ink:#0f0f11;
+    --shadow:0 1px 0 rgba(255,255,255,.03);
+  }
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-weight:300;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body{min-height:100vh;min-height:100dvh;overflow:hidden;position:relative}
-body.report-mode{overflow:auto;overflow-x:hidden}
-::selection{background:rgba(195,174,131,.22);color:#fff}
+html,body{margin:0;padding:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overscroll-behavior:none}
+body{overflow:hidden;position:relative}
+::selection{background:var(--accent-soft);color:var(--ink)}
+button{font-family:inherit;color:inherit;border:none;background:none;padding:0;cursor:pointer;touch-action:manipulation}
 
-/* ---------- atmosphere ---------- */
-#dust{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-.glow{position:fixed;z-index:0;pointer-events:none;border-radius:50%;filter:blur(90px);opacity:.5;will-change:transform}
-.glow.g1{width:70vmax;height:70vmax;left:-28vmax;top:-32vmax;background:radial-gradient(circle,rgba(44,59,63,.55),transparent 65%);animation:drift1 38s ease-in-out infinite alternate}
-.glow.g2{width:60vmax;height:60vmax;right:-26vmax;bottom:-30vmax;background:radial-gradient(circle,rgba(58,49,35,.42),transparent 66%);animation:drift2 46s ease-in-out infinite alternate}
-@keyframes drift1{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}
-@keyframes drift2{from{transform:translate3d(0,0,0) scale(1.05)}to{transform:translate3d(-5vmax,-4vmax,0) scale(.95)}}
-#grain{position:fixed;inset:-50%;z-index:1;pointer-events:none;opacity:.032;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 8s steps(6) infinite}
-@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-2%,1%)}40%{transform:translate(1%,-2%)}60%{transform:translate(-1%,2%)}80%{transform:translate(2%,-1%)}}
+.page{position:fixed;inset:0;background:var(--bg);display:none;overflow:hidden}
+.page.on{display:flex}
+.page.on{animation:pageIn .55s var(--ease)}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-main{position:relative;z-index:2}
-.screen{display:none;min-height:100dvh;position:relative}
-.screen.on{display:flex}
-.screen.on.center{align-items:center;justify-content:center}
-
-/* ---------- intro ---------- */
-#intro{flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:calc(32px + env(safe-area-inset-top)) 26px calc(28px + env(safe-area-inset-bottom))}
-.sigil{width:min(150px,38vw);height:min(150px,38vw);margin-bottom:clamp(28px,6vh,52px);opacity:0;animation:fadeIn 2.6s var(--ease-out) .1s forwards}
-.sigil svg{width:100%;height:100%;display:block}
-.sigil .rot{transform-origin:100px 100px;animation:rot 90s linear infinite}
-.sigil .rot-r{transform-origin:100px 100px;animation:rot 140s linear infinite reverse}
-@keyframes rot{to{transform:rotate(360deg)}}
-@keyframes fadeIn{to{opacity:1}}
-.eyebrow{font-family:var(--latin);font-size:11px;letter-spacing:.42em;text-indent:.42em;color:var(--gold);text-transform:uppercase;margin:0 0 18px;opacity:0;animation:fadeUp 1.6s var(--ease-out) .5s forwards}
-h1{font-size:clamp(34px,9.4vw,52px);font-weight:300;letter-spacing:.14em;text-indent:.14em;line-height:1.25;margin:0;color:var(--ink)}
-h1 .ch{display:inline-block;opacity:0;animation:charIn 1.7s var(--ease-out) forwards}
-@keyframes charIn{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-.sub{font-size:14px;line-height:2;letter-spacing:.08em;color:var(--muted);margin:clamp(20px,4vh,34px) 0 0;max-width:26em;opacity:0;animation:fadeUp 1.8s var(--ease-out) 1.15s forwards}
-.sub em{font-style:normal;color:var(--ink-soft)}
-.enter{margin-top:clamp(38px,7vh,64px);position:relative;display:inline-flex;align-items:center;gap:14px;padding:17px 40px;background:transparent;border:1px solid rgba(195,174,131,.3);color:var(--ink-soft);font-family:var(--serif);font-size:13px;letter-spacing:.3em;text-indent:.3em;cursor:pointer;overflow:hidden;transition:border-color .8s var(--ease),color .8s var(--ease);opacity:0;animation:fadeUp 1.8s var(--ease-out) 1.5s forwards}
-.enter::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(195,174,131,.18),transparent 70%);opacity:0;transition:opacity 1s var(--ease)}
-.enter::after{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:translateX(-100%);transition:transform 1.4s var(--ease)}
-.enter:hover,.enter:focus-visible{border-color:rgba(195,174,131,.62);color:var(--ink);outline:none}
-.enter:hover::before,.enter:focus-visible::before{opacity:1}
-.enter:hover::after{transform:translateX(100%)}
-.enter .dot{width:4px;height:4px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(195,174,131,.6)}
-.foot{margin-top:clamp(26px,5vh,42px);font-size:10.5px;letter-spacing:.22em;color:var(--dim);line-height:2.2;opacity:0;animation:fadeIn 2s ease 2.1s forwards}
-.foot span{color:var(--muted)}
+/* ---------- cover ---------- */
+#cover{flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(40px + env(safe-area-inset-top)) 28px calc(30px + env(safe-area-inset-bottom))}
+.halo{width:min(58vw,240px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 36% 30%,#fffdf8 0%,#efe9dd 42%,#ded4c2 72%,#d3c7b2 100%);box-shadow:0 40px 90px rgba(126,106,74,.18),inset -14px -18px 40px rgba(140,120,90,.14);margin-bottom:clamp(34px,7vh,58px);animation:float 9s ease-in-out infinite}
+@media (prefers-color-scheme:dark){.halo{background:radial-gradient(circle at 36% 30%,#3a352c 0%,#2a2620 45%,#1d1a16 100%);box-shadow:0 40px 90px rgba(0,0,0,.5),inset -14px -18px 40px rgba(0,0,0,.4)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.eyebrow{font-size:11px;letter-spacing:.34em;text-indent:.34em;color:var(--muted);margin:0 0 18px;text-transform:uppercase}
+h1{font-family:var(--serif);font-size:clamp(34px,9.2vw,44px);font-weight:400;letter-spacing:.06em;margin:0;line-height:1.3}
+.lead{font-size:15.5px;line-height:2;color:var(--ink2);margin:clamp(20px,4vh,30px) 0 0;letter-spacing:.02em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-width:168px;padding:16px 34px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-size:16px;font-weight:500;letter-spacing:.04em;transition:transform .25s var(--ease),opacity .25s}
+.btn:active{transform:scale(.97);opacity:.9}
+#start{margin-top:clamp(36px,6.5vh,54px)}
+.foot{font-size:11.5px;letter-spacing:.08em;color:var(--muted);margin:clamp(22px,4vh,32px) 0 0}
 
 /* ---------- quiz ---------- */
-#quiz{flex-direction:column;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:calc(24px + env(safe-area-inset-top)) 0 calc(22px + env(safe-area-inset-bottom))}
-.q-head{width:100%;max-width:660px;margin:0 auto;padding:0 26px;display:flex;justify-content:space-between;align-items:baseline;font-size:10px;letter-spacing:.24em;color:var(--dim)}
-.q-head .label{font-family:var(--latin);letter-spacing:.32em;color:var(--muted)}
-.track{width:100%;max-width:660px;margin:14px auto 0;padding:0 26px}
-.track .line{height:1px;background:rgba(231,225,212,.09);position:relative;overflow:hidden}
-.track .line i{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,rgba(195,174,131,.15),var(--gold));transition:width 1s var(--ease)}
-.q-body{flex:1 0 auto;display:flex;align-items:center;width:100%;max-width:660px;margin:0 auto;padding:0 26px}
-.qwrap{width:100%;transition:opacity .38s var(--ease),transform .38s var(--ease),filter .38s var(--ease)}
-.qwrap.leaving{opacity:0;transform:translateY(-12px);filter:blur(4px)}
-.qwrap.entering{opacity:0;transform:translateY(12px);filter:blur(4px);transition:none}
-.qmeta{display:flex;align-items:center;gap:12px;margin-bottom:clamp(18px,3.4vh,30px);font-size:11px;letter-spacing:.2em;color:var(--dim)}
-.qmeta .num{font-family:var(--latin);font-size:15px;color:var(--gold);letter-spacing:.1em}
-.qmeta .slash{width:18px;height:1px;background:rgba(195,174,131,.3)}
-.qmeta .mark{font-size:13px;color:rgba(195,174,131,.62);letter-spacing:.3em}
-.qtext{font-size:clamp(20px,5.1vw,27px);line-height:1.72;font-weight:300;letter-spacing:.045em;color:var(--ink);margin:0 0 clamp(24px,4.6vh,40px);min-height:2.4em}
-.opts{display:flex;flex-direction:column;gap:11px}
-.opt{position:relative;display:flex;align-items:flex-start;gap:16px;width:100%;text-align:left;padding:17px 20px 17px 20px;background:rgba(255,255,255,.012);border:1px solid rgba(231,225,212,.075);border-radius:1px;color:var(--ink-soft);font-family:var(--serif);font-size:15px;font-weight:300;line-height:1.75;letter-spacing:.03em;cursor:pointer;overflow:hidden;transition:background .5s var(--ease),border-color .5s var(--ease),transform .5s var(--ease),color .5s var(--ease)}
-.opt::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(195,174,131,.22);transition:background .5s var(--ease),box-shadow .5s var(--ease)}
-.opt .key{flex:0 0 auto;font-family:var(--latin);font-size:12px;letter-spacing:.1em;color:rgba(195,174,131,.55);padding-top:3px;transition:color .5s var(--ease)}
-.opt .txt{position:relative;z-index:1}
-.opt:hover,.opt:focus-visible{background:rgba(231,225,212,.035);border-color:rgba(195,174,131,.26);color:var(--ink);transform:translateX(4px);outline:none}
-.opt:hover::before,.opt:focus-visible::before{background:var(--gold);box-shadow:0 0 16px rgba(195,174,131,.5)}
-.opt:hover .key{color:var(--gold)}
-.opt:active{transform:translateX(4px) scale(.993)}
-.opt.picked{background:rgba(195,174,131,.075);border-color:rgba(195,174,131,.55);color:#fff;transform:translateX(4px)}
-.opt.picked::before{background:var(--gold);box-shadow:0 0 22px rgba(195,174,131,.65)}
-.opt.picked .key{color:var(--gold)}
-.opt .ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(195,174,131,.22),rgba(195,174,131,.05) 45%,transparent 70%);transform:translate(-50%,-50%) scale(0);animation:rip .8s var(--ease-out) forwards}
-@keyframes rip{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
-.q-foot{width:100%;max-width:660px;margin:0 auto;padding:0 26px;display:flex;justify-content:space-between;align-items:center;min-height:34px}
-.back{background:none;border:none;color:var(--dim);font-family:var(--serif);font-size:11px;letter-spacing:.16em;padding:8px 0;cursor:pointer;transition:color .5s var(--ease);opacity:0;pointer-events:none}
-.back.show{opacity:1;pointer-events:auto}
-.back:hover{color:var(--muted)}
-.hint{font-size:10px;letter-spacing:.2em;color:rgba(139,135,125,.55)}
+#quiz{flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom))}
+.qtop{display:flex;align-items:center;gap:14px;padding:10px 24px 0}
+.track{flex:1;height:3px;background:var(--line);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--ink);border-radius:99px;transition:width .6s var(--ease)}
+#count{font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.06em}
+.qmain{flex:1;display:flex;align-items:center;justify-content:center;padding:0 22px;min-height:0}
+#qwrap{width:100%;max-width:560px;transition:opacity .28s var(--ease),transform .28s var(--ease)}
+#qwrap.out{opacity:0;transform:translateX(-18px)}
+#qwrap.in{opacity:0;transform:translateX(18px);transition:none}
+.qtag{font-size:11px;letter-spacing:.24em;color:var(--accent);margin:0 0 16px;text-transform:uppercase}
+#qtext{font-size:clamp(23px,6.2vw,28px);line-height:1.5;font-weight:600;letter-spacing:.005em;margin:0 0 clamp(26px,4.6vh,38px);color:var(--ink)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;padding:17px 18px;background:var(--card);border:1px solid transparent;border-radius:18px;box-shadow:var(--shadow);font-size:16px;line-height:1.55;color:var(--ink2);transition:transform .2s var(--ease),background .25s,border-color .25s,box-shadow .25s}
+.opt .key{flex:0 0 auto;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);margin-top:1px;transition:all .25s}
+.opt:active{transform:scale(.985)}
+.opt.picked{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);transform:scale(.985)}
+.opt.picked .key{background:var(--accent);border-color:var(--accent);color:#fff}
+.qfoot{display:flex;align-items:center;justify-content:space-between;padding:0 26px;min-height:40px}
+#prev{font-size:13px;color:var(--muted);padding:8px 0;opacity:0;pointer-events:none;transition:opacity .3s}
+#prev.show{opacity:1;pointer-events:auto}
+.qfoot span{font-size:11px;color:var(--muted);letter-spacing:.06em}
 
-/* ---------- report ---------- */
-#report{display:none;padding:calc(54px + env(safe-area-inset-top)) 26px calc(60px + env(safe-area-inset-bottom));justify-content:center}
+/* ---------- loading ---------- */
+#loading{align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:16px}
+.loading-txt{font-size:16px;color:var(--ink2);letter-spacing:.03em}
+.loading-sub{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.pulse{display:flex;gap:6px;margin-top:6px}
+.pulse i{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.35;animation:pulse 1.2s ease-in-out infinite}
+.pulse i:nth-child(2){animation-delay:.15s}
+.pulse i:nth-child(3){animation-delay:.3s}
+@keyframes pulse{0%,100%{opacity:.2;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+
+/* ---------- result ---------- */
+#result{display:none;flex-direction:column;justify-content:flex-end}
+#result.on{display:flex}
+#result .halo{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:min(54vw,230px);opacity:.55;margin:0;animation:none}
+#result .sheet{position:relative;width:100%;max-height:88dvh;overflow-y:auto;background:var(--card);border-radius:30px 30px 0 0;padding:10px 24px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -16px 60px rgba(60,48,30,.12);transform:translateY(102%);transition:transform .95s var(--ease)}
+#result.on .sheet{transform:translateY(0)}
+.grabber{width:36px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 22px}
+#result .eyebrow{margin-bottom:14px}
+.type-name{font-family:var(--serif);font-size:42px;font-weight:400;letter-spacing:.08em;margin:0;line-height:1.2}
+.type-sub{font-size:11.5px;letter-spacing:.22em;color:var(--accent);margin:10px 0 0}
+.type-line{font-size:16px;line-height:1.9;color:var(--ink2);margin:22px 0 0;letter-spacing:.02em}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 0}
+.ring{text-align:center}
+.ring .cir{position:relative;width:100%;aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .tr{stroke:var(--line)}
+.ring .vl{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset 1.6s var(--ease)}
+.ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500}
+.ring .lab{font-size:10.5px;color:var(--muted);letter-spacing:.04em;margin-top:6px}
+#toReport{width:100%;margin-top:26px}
+#result .hint{text-align:center;font-size:11px;color:var(--muted);margin:14px 0 0;letter-spacing:.05em}
+
+/* ---------- report feed ---------- */
+#report{display:none;flex-direction:column}
 #report.on{display:flex}
-.rep{width:100%;max-width:640px;margin:0 auto;padding-bottom:30px}
-.rep-top{text-align:center;padding-bottom:clamp(40px,7vh,64px);border-bottom:1px solid rgba(231,225,212,.08)}
-.rep-top .kicker{font-family:var(--latin);font-size:10px;letter-spacing:.46em;text-indent:.46em;color:var(--gold);margin:0 0 22px}
-.rep-top h2{font-size:clamp(28px,7vw,40px);font-weight:300;letter-spacing:.16em;text-indent:.16em;margin:0 0 8px}
-.rep-top .lede{font-size:13px;letter-spacing:.14em;color:var(--muted);margin:14px 0 0;line-height:2}
-.meta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--dim)}
-.meta b{font-weight:400;color:var(--muted)}
-.reveal{opacity:0;transform:translateY(26px);filter:blur(5px);transition:opacity 1.3s var(--ease-out),transform 1.3s var(--ease-out),filter 1.3s var(--ease-out)}
-.reveal.vis{opacity:1;transform:none;filter:blur(0)}
-.flux{padding:clamp(46px,8vh,72px) 0 0}
-.flux p{font-size:15.5px;line-height:2.15;letter-spacing:.035em;color:var(--ink-soft);margin:0 0 1.55em}
-.flux p.big{font-size:clamp(19px,4.4vw,23px);line-height:1.9;color:var(--ink);letter-spacing:.06em;margin-bottom:1.4em}
-.flux .sign{font-family:var(--latin);font-size:11px;letter-spacing:.3em;color:var(--gold-dim);margin:0 0 14px}
-.metrics{display:grid;grid-template-columns:1fr;gap:20px;padding:clamp(40px,7vh,60px) 0 clamp(8px,2vh,20px)}
-.metric .mrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
-.metric .mrow span{font-size:12px;letter-spacing:.18em;color:var(--muted)}
-.metric .mrow em{font-family:var(--latin);font-style:normal;font-size:17px;color:var(--gold);letter-spacing:.06em}
-.metric .bar{height:1px;background:rgba(231,225,212,.09);position:relative;overflow:hidden}
-.metric .bar i{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,rgba(195,174,131,.18),rgba(195,174,131,.85));transition:width 1.7s var(--ease-out)}
-.metrics.vis .bar i{width:var(--w)}
-.note{font-size:10.5px;letter-spacing:.12em;color:rgba(95,92,86,.8);line-height:2;margin:18px 0 0}
-.chap{padding:clamp(48px,8vh,76px) 0 0;border-top:1px solid rgba(231,225,212,.07);margin-top:clamp(40px,7vh,60px)}
-.chap:first-of-type{border-top:none;margin-top:0}
-.chap-no{font-family:var(--latin);font-size:10px;letter-spacing:.4em;color:var(--gold-dim);margin-bottom:16px}
-.chap h3{font-size:clamp(21px,5vw,27px);font-weight:300;letter-spacing:.1em;margin:0 0 24px;color:var(--ink);line-height:1.5}
-.chap p{font-size:15px;line-height:2.2;letter-spacing:.035em;color:var(--ink-soft);margin:0 0 1.5em}
-.chap p:last-child{margin-bottom:0}
-.pull{margin:clamp(30px,5vh,44px) 0;padding:4px 0 4px 22px;border-left:1px solid rgba(195,174,131,.35)}
-.pull p{font-size:clamp(16px,4vw,19px);line-height:1.95;color:var(--ink);letter-spacing:.05em;margin:0}
-.hl{color:var(--gold);font-weight:400}
-.epilogue{padding:clamp(56px,10vh,92px) 0 0;border-top:1px solid rgba(231,225,212,.07);margin-top:clamp(46px,8vh,70px)}
-.epilogue .final{font-size:clamp(22px,5.6vw,30px);line-height:1.85;letter-spacing:.09em;color:var(--ink);margin:clamp(28px,5vh,40px) 0}
-.epilogue .final span{color:var(--gold)}
-.hidden-line{margin:clamp(50px,9vh,80px) 0 0;text-align:center;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:rgba(231,225,212,.16);opacity:0;transform:translateY(6px);transition:color 1.4s var(--ease),opacity 2.2s ease 1.3s,transform 2.2s ease 1.3s;user-select:text}
-.epilogue.vis .hidden-line{opacity:1;transform:none}
-.hidden-line .sl{color:rgba(195,174,131,.28);margin-right:10px}
-.hidden-line:hover{color:rgba(231,225,212,.42)}
-.rep-actions{display:flex;justify-content:center;gap:12px;margin-top:clamp(46px,8vh,70px);flex-wrap:wrap}
-.act{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;background:transparent;border:1px solid rgba(231,225,212,.12);color:var(--muted);font-family:var(--serif);font-size:11.5px;letter-spacing:.18em;cursor:pointer;transition:border-color .6s var(--ease),color .6s var(--ease),background .6s var(--ease)}
-.act:hover{border-color:rgba(195,174,131,.4);color:var(--ink);background:rgba(195,174,131,.03)}
-.act.done{color:var(--gold);border-color:rgba(195,174,131,.4)}
-.colophon{text-align:center;margin-top:clamp(40px,7vh,60px);font-size:9px;letter-spacing:.3em;color:rgba(95,92,86,.55);line-height:2.4}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.screen.rise{animation:fadeUp 1s var(--ease-out)}
-@media (min-width:700px){
-  .q-head,.track,.q-body,.q-foot{max-width:680px}
-  #quiz{padding-top:calc(40px + env(safe-area-inset-top))}
-}
-@media (max-height:640px){
-  .qmeta{margin-bottom:14px}
-  .qtext{font-size:19px;margin-bottom:18px}
-  .opt{padding:13px 16px;font-size:14px;line-height:1.65}
-  .opts{gap:8px}
-  #intro{padding-top:24px;padding-bottom:18px}
-  .sigil{width:112px;height:112px;margin-bottom:22px}
-  .sub{margin-top:16px;font-size:13px}
-  .enter{margin-top:26px}
-  .foot{margin-top:16px}
-}
+.topbar{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(6px + env(safe-area-inset-top)) 18px 8px;background:var(--bg);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.topbar .back{font-size:22px;color:var(--ink2);width:36px;height:36px;display:flex;align-items:center}
+.topbar .ttl{font-size:12px;letter-spacing:.18em;color:var(--muted)}
+.topbar .re{font-size:12px;color:var(--muted);letter-spacing:.06em}
+.feed{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.card{min-height:100vh;min-height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top)) 16px calc(64px + env(safe-area-inset-bottom))}
+.card-inner{width:100%;max-width:520px;background:var(--card);border-radius:28px;padding:28px 24px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.card-top .num{font-size:10px;letter-spacing:.26em;color:var(--accent)}
+.card-top svg{width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:1.1;opacity:.8}
+.card h3{font-family:var(--serif);font-size:25px;font-weight:400;letter-spacing:.04em;line-height:1.5;margin:0 0 18px;color:var(--ink)}
+.card p{font-size:16px;line-height:2;letter-spacing:.015em;color:var(--ink2);margin:0 0 1.05em}
+.card p:last-child{margin-bottom:0}
+.card .strong{color:var(--ink)}
+.card.final-card .card-inner{background:transparent;border:none;box-shadow:none;text-align:left;padding:20px 8px}
+.final-card .big{text-align:center}
+.final-card .hidden-note,.final-card .secret{text-align:center}
+.final-card .big{font-family:var(--serif);font-size:clamp(24px,6.4vw,30px);line-height:1.85;color:var(--ink);letter-spacing:.03em;margin:0 0 26px}
+.final-card .small{font-size:15px;line-height:1.95;color:var(--ink2);margin:0 0 1em}
+.hidden-note{font-size:13px;line-height:1.9;color:var(--muted);margin:30px 0 0;letter-spacing:.03em}
+.secret{display:block;margin:26px auto 0;font-size:11px;letter-spacing:.12em;color:var(--muted);opacity:.32;padding:8px 12px;transition:opacity .4s}
+.secret:active{opacity:.7}
+.pager{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:7px;z-index:4;pointer-events:none}
+.pager i{width:5px;height:5px;border-radius:50%;background:var(--muted);opacity:.28;transition:opacity .3s,transform .3s}
+.pager i.on{opacity:.85;transform:scale(1.25)}
+
+/* ---------- overlay / gate ---------- */
+.overlay{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,12,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.overlay.on{display:flex}
+.sheet-dark{width:100%;max-width:560px;background:var(--card);border-radius:28px 28px 0 0;padding:12px 24px calc(26px + env(safe-area-inset-bottom));margin:0 auto;animation:up .6s var(--ease)}
+@keyframes up{from{transform:translateY(40px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-dark h3{font-family:var(--serif);font-size:26px;font-weight:400;margin:0 0 14px;letter-spacing:.04em}
+.sheet-dark p{font-size:15px;line-height:1.9;color:var(--ink2);margin:0 0 1em}
+.sheet-dark .eyebrow{margin-bottom:12px}
+.row{display:flex;gap:10px;margin-top:20px}
+.row .btn{flex:1;min-width:0;padding:15px 12px;font-size:15px}
+.ghost{background:var(--accent-soft);color:var(--ink)}
+
+/* ---------- game ---------- */
+#game{position:fixed;inset:0;z-index:30;display:none;background:#0b0b0d;color:#ece7db;overflow:hidden}
+#game.on{display:flex;flex-direction:column}
+.beam{position:absolute;left:50%;top:-40%;width:160vmax;height:160vmax;transform:translateX(-50%);background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(255,228,180,.05) 12deg,transparent 26deg,transparent 180deg,rgba(255,228,180,.035) 194deg,transparent 210deg);animation:spin 30s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+.game-head{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top)) 20px 0;font-size:11px;letter-spacing:.2em;color:rgba(236,231,219,.45)}
+#gameClose{font-size:24px;line-height:1;color:rgba(236,231,219,.5);width:36px;height:36px}
+.game-stage{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:580px;margin:0 auto;padding:0 26px calc(24px + env(safe-area-inset-bottom))}
+.scene-text{font-family:var(--serif);font-size:19px;line-height:1.95;letter-spacing:.03em;color:#e9e3d6;min-height:9em;white-space:pre-wrap}
+.scene-text .cursor{display:inline-block;width:1px;height:1.05em;background:rgba(233,227,214,.6);vertical-align:-.16em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.choices{display:flex;flex-direction:column;gap:9px;margin-top:26px}
+.choice{width:100%;text-align:left;padding:15px 17px;border:1px solid rgba(233,227,214,.16);border-radius:14px;background:rgba(255,255,255,.02);color:#e4ded1;font-size:15px;line-height:1.6;letter-spacing:.02em;transition:background .3s,border-color .3s,transform .2s}
+.choice:active{transform:scale(.99);background:rgba(255,255,255,.06)}
+.choice:disabled{opacity:.4}
+.continue{align-self:flex-start;margin-top:22px;font-size:13px;letter-spacing:.12em;color:rgba(233,227,214,.55);border-bottom:1px solid rgba(233,227,214,.22);padding-bottom:4px}
+.reward{text-align:center;padding:10px 0}
+.reward .eyebrow{color:rgba(233,227,214,.4);margin-top:4px}
+.reward .ending{font-family:var(--serif);font-size:13.5px;line-height:1.95;color:rgba(236,231,219,.42);letter-spacing:.03em;margin:0 0 30px}
+.reward .ending span{color:rgba(236,231,219,.28)}
+.reward h3{font-family:var(--serif);font-size:32px;font-weight:400;margin:0 0 20px;letter-spacing:.06em;color:#f1ebe0}
+.reward p{font-size:15.5px;line-height:2.05;color:#cfc8ba;margin:0 0 .9em}
+.reward .kaomoji{font-size:14px;color:rgba(233,227,214,.5);letter-spacing:.1em;margin:18px 0 0}
+.reward .btn{background:#ece7db;color:#141414;margin-top:24px;min-width:150px}
+.reward .after{font-size:11.5px;color:rgba(233,227,214,.4);margin-top:14px;letter-spacing:.05em}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
-  .reveal{opacity:1;transform:none;filter:none}
 }
 </style>
 </head>
 <body>
 
-<canvas id="dust" aria-hidden="true"></canvas>
-<div class="glow g1" aria-hidden="true"></div>
-<div class="glow g2" aria-hidden="true"></div>
-<div id="grain" aria-hidden="true"></div>
+<!-- COVER -->
+<section id="cover" class="page on">
+  <div class="halo"></div>
+  <p class="eyebrow">仅你可见</p>
+  <h1>专属心理测试</h1>
+  <p class="lead">三十七个很小的瞬间。<br>没有标准答案，也不会被谁看到。</p>
+  <button class="btn" id="start">开始</button>
+  <p class="foot">约 3 分钟 · 累了可以随时停</p>
+</section>
 
-<main>
-  <!-- INTRO -->
-  <section id="intro" class="screen on" aria-label="开始">
-    <div class="sigil" aria-hidden="true">
-      <svg viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="76" fill="none" stroke="rgba(195,174,131,.16)" stroke-width="0.7"/>
-        <g class="rot">
-          <circle cx="100" cy="100" r="63" fill="none" stroke="rgba(231,225,212,.12)" stroke-width="0.6" stroke-dasharray="1 8"/>
-          <circle cx="100" cy="37" r="1.6" fill="rgba(195,174,131,.7)"/>
-        </g>
-        <g class="rot-r">
-          <circle cx="100" cy="100" r="45" fill="none" stroke="rgba(195,174,131,.18)" stroke-width="0.6"/>
-          <path d="M100 55 A45 45 0 0 1 145 100" fill="none" stroke="rgba(195,174,131,.45)" stroke-width="0.7"/>
-        </g>
-        <circle cx="100" cy="100" r="2" fill="rgba(195,174,131,.8)"/>
-        <circle cx="100" cy="100" r="8" fill="none" stroke="rgba(195,174,131,.12)" stroke-width="0.6"/>
-      </svg>
+<!-- QUIZ -->
+<section id="quiz" class="page">
+  <div class="qtop">
+    <div class="track"><i id="bar"></i></div>
+    <span id="count">01 / 37</span>
+  </div>
+  <div class="qmain">
+    <div id="qwrap">
+      <p class="qtag" id="qtag">第 1 个瞬间</p>
+      <h2 id="qtext"></h2>
+      <div class="opts" id="opts"></div>
     </div>
-    <p class="eyebrow">Psyche Archive · No.&nbsp;001</p>
-    <h1 id="title">专属心理测试</h1>
-    <p class="sub">三十七个瞬间，抵达你<em>从未说出口</em>的部分。<br>没有正确答案，也不会被任何人看见。</p>
-    <button class="enter" id="start"><span class="dot"></span>进入观测</button>
-    <p class="foot">约 3 分钟 · 全程留在你的设备里<br><span>请在一个不会被打断的地方，独自完成。</span></p>
-  </section>
+  </div>
+  <div class="qfoot">
+    <button id="prev">上一题</button>
+    <span>没有对错</span>
+  </div>
+</section>
 
-  <!-- QUIZ -->
-  <section id="quiz" class="screen" aria-label="测试">
-    <div class="q-head">
-      <span class="label">Observation</span>
-      <span id="counter">01 / 37</span>
-    </div>
-    <div class="track"><div class="line"><i id="progress"></i></div></div>
-    <div class="q-body">
-      <div class="qwrap" id="qwrap">
-        <div class="qmeta">
-          <span class="num" id="qnum">01</span>
-          <span class="slash"></span>
-          <span class="mark" id="qmark">阴</span>
-        </div>
-        <h2 class="qtext" id="qtext"></h2>
-        <div class="opts" id="opts"></div>
-      </div>
-    </div>
-    <div class="q-foot">
-      <button class="back" id="back">← 上一题</button>
-      <span class="hint">选择之后，不必后悔</span>
-    </div>
-  </section>
+<!-- LOADING -->
+<section id="loading" class="page">
+  <p class="loading-txt">正在读你的 37 个瞬间</p>
+  <p class="loading-sub">不用急，很快。</p>
+  <div class="pulse"><i></i><i></i><i></i></div>
+</section>
 
-  <!-- REPORT -->
-  <section id="report" class="screen" aria-label="报告">
-    <article class="rep" id="repBody"></article>
-  </section>
-</main>
+<!-- RESULT -->
+<section id="result" class="page">
+  <div class="halo"></div>
+  <div class="sheet">
+    <div class="grabber"></div>
+    <p class="eyebrow">你的结果</p>
+    <h2 class="type-name">晚风型</h2>
+    <p class="type-sub">INFP · 高敏感</p>
+    <p class="type-line">你把世界调成静音。<br>不是听不见，是听见的太多。</p>
+    <div class="rings" id="rings"></div>
+    <button class="btn" id="toReport">看看为什么</button>
+    <p class="hint">7 张卡片，慢慢看。</p>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report" class="page">
+  <div class="topbar">
+    <button class="back" id="backResult">‹</button>
+    <span class="ttl">观测报告</span>
+    <button class="re" id="restart">重来</button>
+  </div>
+  <div class="feed" id="feed"></div>
+  <div class="pager" id="pager"></div>
+</section>
+
+<!-- GATE -->
+<div class="overlay" id="gate">
+  <div class="sheet-dark">
+    <div class="grabber"></div>
+    <p class="eyebrow">凌晨 1:47</p>
+    <h3>窗外站了个人</h3>
+    <p>灰外套。没敲门。<br>放下一袋东西，走了。</p>
+    <div class="row">
+      <button class="btn ghost" id="gateClose">算了</button>
+      <button class="btn" id="gateOpen">打开看看</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME -->
+<div id="game">
+  <div class="beam"></div>
+  <div class="game-head">
+    <span>灯塔值班室</span>
+    <button id="gameClose">×</button>
+  </div>
+  <div class="game-stage">
+    <div class="scene-text" id="sceneText"></div>
+    <div class="choices" id="choices"></div>
+  </div>
+</div>
 
 <script>
+(function(){
 "use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 
-/* ============ data ============ */
-const QUESTIONS = [
-  {k:"阴", q:"当外界喧嚣侵入你的内在视野，你会？", o:["向内沉潜，守住精神的边界","适度周旋，伺机退回独处的平静","暂时收起感知，隔绝外部扰动"]},
-  {k:"人", q:"人群情绪沉陷时，你习惯如何自处？", o:["在静默中审视心绪，慢慢和解","寄予文字、意象这类无声载体","随感受流动，不强行压制"]},
-  {k:"隙", q:"消耗你的，是哪一种内在冲突？", o:["理想愿景与现实之间的鸿沟","不自觉承载他人藏起的痛苦","反复叩问本心，怀疑真意的意义"]},
-  {k:"期", q:"面对他人主动递来的关切，你会？", o:["审慎观察，不轻易暴露柔软内核","温和回应，但保留深层精神距离","确认安全之后，才缓缓放下心事"]},
-  {k:"偷", q:"偷藏起低落，对你而言意味着？", o:["保全自我质地，不被世俗标准同化","不愿将沉重情绪转嫁于他人","等候一个无需言语便能懂得的契机"]},
-  {k:"偷", q:"留白独属于你的空隙，你会用来？", o:["重整失衡的内在秩序","沉进只属于自己的精神旷野","与矛盾、破碎的自我安静共处"]},
-  {k:"晚", q:"人群中的时候，你在逃离？", o:["外界加诸的期待、评价与标尺","浅层社交空洞消磨心神的寒暄","被迫扮演情绪稳定、合乎期待的角色"]},
-  {k:"起", q:"伏的情绪浪潮涌来，你倾向？", o:["接纳起落，承认心绪本无常","溯流内里，看清情绪背后的动因","暂且搁置，等待它自然平息"]},
-  {k:"来", q:"到低谷之中，你最渴求的支撑是？", o:["安静在场，不评判、不干预、不说教","给予留白，不催促你尽快复原","一份默契，读懂沉默之下的深意"]},
-  {k:"累", q:"心抵到临界点，你会？", o:["停下繁杂事务，优先照料内在","完成必要责任，意识短暂抽离","卸下多余负荷，只维持最低运转"]},
-  {k:"判", q:"旁人问起近况，你通常？", o:["以一句「还好」作为温和保护层","轻轻转开话题，避开情绪追问","只向极少数同频者坦诚失控状态"]},
-  {k:"不", q:"愿违心迎合的时候，你会？", o:["温和立住边界，忠于内心判断","悄然退场，避开不必要的观念摩擦","直白表达，拒绝背离本心的附和"]},
-  {k:"要", q:"「松」对你来说？", o:["不必为适配他人修剪自身轮廓","允许自己不必持续产出、不必发光","不被时间洪流裹挟，在缓慢里前行"]},
-  {k:"说", q:"说出心底隐秘感受前，你会？", o:["审慎判断对方是否具备共情深度","等待情绪沉淀，避免冲动片面表达","很少诉说，深知言语难以还原内心"]},
-  {k:"话", q:"话失去力量，不再想表达时，是因为？", o:["内心感受本就难以被语言承载","清楚多数人无法抵达你的精神维度","心力枯竭，连组织语言都成为负担"]},
-  {k:"的", q:"精神底色里，你更相信？", o:["真诚与悲悯，是存在珍贵的印记","理想主义，是支撑你的内在信仰","自我完整，远比被喜爱更加重要"]},
-  {k:"你", q:"如何看待此刻黯淡、并不完美的自己？", o:["灰暗也是我的一部分，理应接纳","这只是一段蛰伏，不是最终结局","暗自苛责，向往清醒完满的模样"]},
-  {k:"我", q:"如果有人读懂了你未曾言说的沉默，你会？", o:["心神共振，千言尽在不言之中","保持审慎，慢慢交付信任","卸下防备，展露所有褶皱与脆弱"]},
-  {k:"全", q:"积压的隐秘情绪，你希望？", o:["被看见，不被修正、不被说教","缓缓释放，不必一次性清空郁结","妥善安放，留给独处时慢慢消化"]},
-  {k:"都会", q:"有灵魂停不下来的时刻，你认同吗？", o:["认同，疲惫本就是人天然的权力","很难认同，习惯独自背负所有重量","看透镜面，信念动摇时才会溃散"]},
-  {k:"看", q:"得见他人苦难的你，能否看见自己？", o:["很难，总是优先承接别人的情绪","慢慢修习，学着向内体恤自己","始终明晰自己的渴求，看见自身伤痕"]},
-  {k:"见", q:"到脆弱被全然接纳的那一刻，你的感受是？", o:["长久紧绷的心，终于缓慢松弛","局促不安，不习惯被温柔正视","平静笃定，这正是长久等待的懂得"]},
-  {k:"了", q:"结漫长内耗，适合你的路径是？", o:["交付时间，在独处中完成自我和解","借文字意象，完成内在疗愈","和同频灵魂深谈，获得精神共振"]},
-  {k:"不", q:"要强迫自己立刻走出低潮，你？", o:["全然认同，低谷自有它存在的意义","道理通透，内心依旧焦灼不安","更希望尽快找回内心安稳的秩序"]},
-  {k:"用", q:"外界标尺衡量自己时，你常常？", o:["不自觉对照，陷入绵长自我否定","主动抵御，守住属于自己的价值标尺","很少在意旁人评价与世俗眼光"]},
-  {k:"急", q:"于想要变好，背后是因为？", o:["害怕停滞后，辜负心中坚守的信念","厌倦长久浸泡在沉重的情绪里","习惯向前奔赴，难以适应静止"]},
-  {k:"着", q:"意催促自己振作，常常带给你？", o:["更深的内耗，陷入持续自我拉扯","微弱驱动力，短暂推着自己前行","波澜不动，内在依旧按自己节奏流转"]},
-  {k:"变", q:"成更好的自己，对你意味着？", o:["接纳全部面相，永远忠于内在本真","习得和情绪共处，拥有自洽的力量","守住心中信念，不被现实磨去锋芒"]},
-  {k:"好", q:"的心态，需要一直维持舒展稳定吗？", o:["不必，起伏本就是心绪自然的节律","向往长久安宁，抗拒动荡不安","顺其自然，能维系多久便是多久"]},
-  {k:"慢", q:"下来休整，对你来说是？", o:["修补内在裂痕的必需","心生向往，却很难安心停下","安静闲散，反而滋生虚无惶恐"]},
-  {k:"慢", q:"调慢状态，你愿意给自己多久？", o:["没有期限，完全跟随内心节奏","定下柔和边界，适度约束自己","盼望尽快找回内心的平衡安宁"]},
-  {k:"来", q:"日之中，你最想追寻？", o:["自洽安宁，不再和自己对抗","坚守心中信念，一步步向它靠近","一段无负担、精神同频的联结"]},
-  {k:"我", q:"想送给低谷中的自己一句话：", o:["允许停留，不必追赶远方的光亮","再静候片刻，你所相信的仍在远方","先安抚那颗敏感、负重的内核"]},
-  {k:"一", q:"段长久契合的陪伴，最重要的特质是？", o:["接纳你的全部，晦涩、清醒与破碎","保有边界，尊重你独处的精神领地","和你拥有同源的洞察与共情频率"]},
-  {k:"直", q:"到你坠入灰暗，这份陪伴会？", o:["静静等候，不催促你重新发光","取决于对方承载沉重的耐心","很少有人能够长久接住你的低落"]},
-  {k:"都", q:"值得被温柔善待的，包括？", o:["敏感负重、暂时黯淡失语的你","迟疑摇摆、不够果敢坚定的你","所有不完美、不合期待的瞬间"]},
-  {k:"在", q:"往后漫长岁月里，你心底最深的期许？", o:["永远拥有一处可以安心栖息的精神角落","依靠内在力量，抵达完整自洽","遇见可以一同奔赴精神旷野的人"]}
+/* ============ questions ============ */
+const Q = [
+  {q:"当外界喧嚣侵入你的内在视野，你会？", o:["向内沉潜，守住精神的边界","适度周旋，伺机退回独处的平静","暂时收起感知，隔绝外部扰动"]},
+  {q:"人群情绪沉陷时，你习惯如何自处？", o:["在静默中审视心绪，慢慢和解","寄予文字、意象这类无声载体","随感受流动，不强行压制"]},
+  {q:"周末突然空出三小时，你会？", o:["关掉手机，一个人待着","找一部看过很多遍的电影","出门走走，但不去人多的地方"]},
+  {q:"面对他人主动递来的关切，你会？", o:["审慎观察，不轻易暴露柔软内核","温和回应，但保留深层精神距离","确认安全之后，才缓缓放下心事"]},
+  {q:"藏起低落，对你而言意味着？", o:["保全自我质地，不被世俗标准同化","不愿将沉重情绪转嫁于他人","等候一个无需言语便能懂得的契机"]},
+  {q:"独处的那点空隙，你会用来？", o:["重整失衡的内在秩序","沉进只属于自己的精神旷野","与矛盾、破碎的自我安静共处"]},
+  {q:"在人群里的时候，你想逃离的是？", o:["外界加诸的期待、评价与标尺","浅层社交空洞消磨心神的寒暄","被迫扮演情绪稳定、合乎期待的角色"]},
+  {q:"情绪涌上来的时候，你会？", o:["接纳起落，承认心绪本无常","溯流内里，看清情绪背后的动因","暂且搁置，等待它自然平息"]},
+  {q:"跌到低谷的时候，你最想要的是？", o:["安静在场，不评判、不干预、不说教","给予留白，不催促你尽快复原","一份默契，读懂沉默之下的深意"]},
+  {q:"心抵到临界点，你会？", o:["停下繁杂事务，优先照料内在","完成必要责任，意识短暂抽离","卸下多余负荷，只维持最低运转"]},
+  {q:"旁人问起近况，你通常？", o:["以一句「还好」作为温和保护层","轻轻转开话题，避开情绪追问","只向极少数同频者坦诚失控状态"]},
+  {q:"不想违心迎合的时候，你会？", o:["温和立住边界，忠于内心判断","悄然退场，避开不必要的观念摩擦","直白表达，拒绝背离本心的附和"]},
+  {q:"「松」对你来说？", o:["不必为适配他人修剪自身轮廓","允许自己不必持续产出、不必发光","不被时间洪流裹挟，在缓慢里前行"]},
+  {q:"说出心底隐秘感受前，你会？", o:["审慎判断对方是否具备共情深度","等待情绪沉淀，避免冲动片面表达","很少诉说，深知言语难以还原内心"]},
+  {q:"话失去力量，不再想表达时，是因为？", o:["内心感受本就难以被语言承载","清楚多数人无法抵达你的精神维度","心力枯竭，连组织语言都成为负担"]},
+  {q:"精神底色里，你更相信？", o:["真诚与悲悯，是存在珍贵的印记","理想主义，是支撑你的内在信仰","自我完整，远比被喜爱更加重要"]},
+  {q:"如果今天的心情是一种食物，它更像？", o:["放凉了的粥","跑了气的汽水","一颗很酸的糖"]},
+  {q:"如果有人读懂了你未曾言说的沉默，你会？", o:["心神共振，千言尽在不言之中","保持审慎，慢慢交付信任","卸下防备，展露所有褶皱与脆弱"]},
+  {q:"积压的隐秘情绪，你希望？", o:["被看见，不被修正、不被说教","缓缓释放，不必一次性清空郁结","妥善安放，留给独处时慢慢消化"]},
+  {q:"有灵魂停不下来的时刻，你认同吗？", o:["认同，疲惫本就是人天然的权力","很难认同，习惯独自背负所有重量","看透镜面，信念动摇时才会溃散"]},
+  {q:"看见别人的难处时，你能看见自己吗？", o:["很难，总是优先承接别人的情绪","慢慢修习，学着向内体恤自己","始终明晰自己的渴求，看见自身伤痕"]},
+  {q:"脆弱被完全接住的那一刻，你的感觉是？", o:["长久紧绷的心，终于缓慢松弛","局促不安，不习惯被温柔正视","平静笃定，这正是长久等待的懂得"]},
+  {q:"了结漫长内耗，适合你的路径是？", o:["交付时间，在独处中完成自我和解","借文字意象，完成内在疗愈","和同频灵魂深谈，获得精神共振"]},
+  {q:"不强迫自己立刻走出低潮，你？", o:["全然认同，低谷自有它存在的意义","道理通透，内心依旧焦灼不安","更希望尽快找回内心安稳的秩序"]},
+  {q:"用外界的标尺衡量自己时，你常常？", o:["不自觉对照，陷入绵长自我否定","主动抵御，守住属于自己的价值标尺","很少在意旁人评价与世俗眼光"]},
+  {q:"急于想要变好，背后是因为？", o:["害怕停滞后，辜负心中坚守的信念","厌倦长久浸泡在沉重的情绪里","习惯向前奔赴，难以适应静止"]},
+  {q:"着意催促自己振作，常常带给你？", o:["更深的内耗，陷入持续自我拉扯","微弱驱动力，短暂推着自己前行","波澜不动，内在依旧按自己节奏流转"]},
+  {q:"变成更好的自己，对你意味着？", o:["接纳全部面相，永远忠于内在本真","习得和情绪共处，拥有自洽的力量","守住心中信念，不被现实磨去锋芒"]},
+  {q:"好的心态，需要一直维持舒展稳定吗？", o:["不必，起伏本就是心绪自然的节律","向往长久安宁，抗拒动荡不安","顺其自然，能维系多久便是多久"]},
+  {q:"慢下来休整，对你来说是？", o:["修补内在裂痕的必需","心生向往，却很难安心停下","安静闲散，反而滋生虚无惶恐"]},
+  {q:"慢一点调回状态，你愿意给自己多久？", o:["没有期限，完全跟随内心节奏","定下柔和边界，适度约束自己","盼望尽快找回内心的平衡安宁"]},
+  {q:"来日之中，你最想追寻？", o:["自洽安宁，不再和自己对抗","坚守心中信念，一步步向它靠近","一段无负担、精神同频的联结"]},
+  {q:"我想送给低谷中的自己一句话：", o:["允许停留，不必追赶远方的光亮","再静候片刻，你所相信的仍在远方","先安抚那颗敏感、负重的内核"]},
+  {q:"一段长久契合的陪伴，最重要的特质是？", o:["接纳你的全部，晦涩、清醒与破碎","保有边界，尊重你独处的精神领地","和你拥有同源的洞察与共情频率"]},
+  {q:"直到你坠入灰暗，这份陪伴会？", o:["静静等候，不催促你重新发光","取决于对方承载沉重的耐心","很少有人能够长久接住你的低落"]},
+  {q:"都过去之后，你希望自己被怎样对待？", o:["被安静地陪着，不需要解释","被温和地提醒，慢慢来","被彻底理解，连沉默一起"]},
+  {q:"在往后漫长岁月里，你心底最深的期许？", o:["永远拥有一处可以安心栖息的精神角落","依靠内在力量，抵达完整自洽","遇见可以一同奔赴精神旷野的人"]}
 ];
 
 /* ============ state ============ */
-const $ = (s, el) => (el || document).querySelector(s);
-const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
-const TOTAL = QUESTIONS.length;
+const TOTAL = Q.length;
 let idx = 0;
+let answers = new Array(TOTAL).fill(-1);
 let locked = false;
-const answers = new Array(TOTAL).fill(-1);
 
-/* ============ atmosphere ============ */
-(function dust(){
-  const canvas = $("#dust");
-  if (!canvas) return;
-  let ctx;
-  try { ctx = canvas.getContext("2d"); } catch (e) { return; }
-  if (!ctx) return;
-  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W = 0, H = 0, DPR = 1, pts = [], rings = [];
-  const pointer = {x: 0, y: 0, tx: 0, ty: 0};
-
-  function reset(){
-    W = window.innerWidth; H = window.innerHeight;
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(W * DPR);
-    canvas.height = Math.floor(H * DPR);
-    canvas.style.width = W + "px";
-    canvas.style.height = H + "px";
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    const n = Math.max(28, Math.min(64, Math.round(W * H / 26000)));
-    pts = [];
-    for (let i = 0; i < n; i++) {
-      pts.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 1.15 + 0.25,
-        a: Math.random() * 0.3 + 0.06,
-        vx: (Math.random() - 0.5) * 0.05,
-        vy: -(Math.random() * 0.055 + 0.012),
-        ph: Math.random() * Math.PI * 2,
-        gold: Math.random() > 0.68
-      });
-    }
-  }
-
-  function frame(t){
-    if (!W || !H) reset();
-    pointer.x += (pointer.tx - pointer.x) * 0.04;
-    pointer.y += (pointer.ty - pointer.y) * 0.04;
-    ctx.clearRect(0, 0, W, H);
-    for (const p of pts) {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.y < -10) { p.y = H + 8; p.x = Math.random() * W; }
-      if (p.x < -10) p.x = W + 8;
-      if (p.x > W + 10) p.x = -8;
-      const tw = 0.55 + 0.45 * Math.sin(t * 0.00035 + p.ph);
-      const px = p.x + pointer.x * (p.r * 2.6);
-      const py = p.y + pointer.y * (p.r * 2.6);
-      ctx.beginPath();
-      ctx.globalAlpha = p.a * tw;
-      ctx.fillStyle = p.gold ? "#c3ae83" : "#9db3ae";
-      ctx.arc(px, py, p.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    for (let i = rings.length - 1; i >= 0; i--) {
-      const r = rings[i];
-      r.r += 2.6;
-      r.life -= 0.012;
-      if (r.life <= 0) { rings.splice(i, 1); continue; }
-      ctx.beginPath();
-      ctx.globalAlpha = Math.max(0, r.life) * 0.22;
-      ctx.strokeStyle = "#c3ae83";
-      ctx.lineWidth = 0.8;
-      ctx.arc(r.x, r.y, r.r, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.globalAlpha = 1;
-    if (!reduce) requestAnimationFrame(frame);
-  }
-
-  window.addEventListener("resize", reset);
-  window.addEventListener("pointermove", e => {
-    pointer.tx = (e.clientX / W - 0.5) * 14;
-    pointer.ty = (e.clientY / H - 0.5) * 14;
-  }, {passive: true});
-  window.addEventListener("pointerdown", e => {
-    rings.push({x: e.clientX, y: e.clientY, r: 2, life: 1});
-    if (rings.length > 4) rings.shift();
-  }, {passive: true});
-  reset();
-  requestAnimationFrame(frame);
-})();
-
-/* ============ sound ============ */
-let actx = null;
-function tone(freq, vol){
-  try {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!actx) actx = new AC();
-    if (actx.state === "suspended") actx.resume();
-    const o = actx.createOscillator();
-    const g = actx.createGain();
-    const now = actx.currentTime;
-    o.type = "sine";
-    o.frequency.setValueAtTime(freq, now);
-    o.frequency.exponentialRampToValueAtTime(freq * 0.985, now + 0.6);
-    g.gain.setValueAtTime(0.0001, now);
-    g.gain.exponentialRampToValueAtTime(vol || 0.02, now + 0.03);
-    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
-    o.connect(g).connect(actx.destination);
-    o.start(now);
-    o.stop(now + 0.8);
-  } catch (e) {}
-}
-function haptic(ms){
-  try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
-}
-
-/* ============ intro ============ */
-(function introTitle(){
-  const h = $("#title");
-  if (!h) return;
-  const text = h.textContent.trim();
-  h.textContent = "";
-  Array.from(text).forEach((ch, i) => {
-    const s = document.createElement("span");
-    s.className = "ch";
-    s.textContent = ch;
-    s.style.animationDelay = (0.55 + i * 0.09) + "s";
-    h.appendChild(s);
-  });
-})();
-
-function showScreen(name){
-  $$(".screen").forEach(s => s.classList.remove("on"));
-  const el = document.getElementById(name);
+const pages = ["cover","quiz","loading","result","report"];
+function go(id){
+  $$(".page").forEach(p => p.classList.remove("on"));
+  const el = document.getElementById(id);
   if (el) el.classList.add("on");
+  window.scrollTo(0,0);
 }
+
+/* ============ cover ============ */
+$("#start").addEventListener("click", () => {
+  idx = 0;
+  answers = new Array(TOTAL).fill(-1);
+  renderQ();
+  go("quiz");
+});
 
 /* ============ quiz ============ */
-const qwrap = $("#qwrap");
-const qnum = $("#qnum");
-const qtext = $("#qtext");
-const opts = $("#opts");
-const progress = $("#progress");
-const counter = $("#counter");
-const backBtn = $("#back");
-const qmark = $("#qmark");
+const qwrap = $("#qwrap"), qtext = $("#qtext"), opts = $("#opts"),
+      bar = $("#bar"), count = $("#count"), prev = $("#prev"), qtag = $("#qtag");
 
-function renderQuestion(){
-  const item = QUESTIONS[idx];
-  qnum.textContent = String(idx + 1).padStart(2, "0");
-  qtext.textContent = item.q;
-  qmark.textContent = item.k;
-  counter.textContent = String(idx + 1).padStart(2, "0") + " / " + TOTAL;
-  opts.innerHTML = item.o.map((t, i) =>
-    '<button class="opt" data-i="' + i + '" type="button">' +
+function renderQ(){
+  const q = Q[idx];
+  qtag.textContent = "第 " + (idx + 1) + " 个瞬间";
+  qtext.textContent = q.q;
+  opts.innerHTML = q.o.map((t,i) =>
+    '<button class="opt" data-i="' + i + '">' +
       '<span class="key">' + "ABC"[i] + '</span>' +
-      '<span class="txt">' + t + '</span>' +
+      '<span class="txt">' + esc(t) + '</span>' +
     '</button>'
   ).join("");
-  $$(".opt", opts).forEach((b, i) => {
-    b.style.opacity = "0";
-    b.style.animation = "riseIn .7s " + (0.06 + i * 0.07) + "s var(--ease-out) forwards";
-    if (answers[idx] === i) b.classList.add("picked");
-  });
-  progress.style.width = (idx / TOTAL * 100) + "%";
-  backBtn.classList.toggle("show", idx > 0);
+  if (answers[idx] >= 0) {
+    const b = opts.querySelector('[data-i="' + answers[idx] + '"]');
+    if (b) b.classList.add("picked");
+  }
+  bar.style.width = (idx / TOTAL * 100) + "%";
+  count.textContent = String(idx + 1).padStart(2,"0") + " / " + TOTAL;
+  prev.classList.toggle("show", idx > 0);
   locked = false;
 }
 
-function ripple(btn, ev){
-  const rect = btn.getBoundingClientRect();
-  const size = Math.max(rect.width, rect.height) * 2.2;
-  const span = document.createElement("span");
-  span.className = "ripple";
-  span.style.width = size + "px";
-  span.style.height = size + "px";
-  const x = (ev && ev.clientX ? ev.clientX - rect.left : rect.width / 2);
-  const y = (ev && ev.clientY ? ev.clientY - rect.top : rect.height / 2);
-  span.style.left = x + "px";
-  span.style.top = y + "px";
-  btn.appendChild(span);
-  setTimeout(() => span.remove(), 900);
+function advance(){
+  qwrap.classList.add("out");
+  setTimeout(() => {
+    idx += 1;
+    renderQ();
+    qwrap.classList.remove("out");
+    qwrap.classList.add("in");
+    requestAnimationFrame(() => requestAnimationFrame(() => qwrap.classList.remove("in")));
+  }, 240);
 }
 
-function pick(i, ev){
+function pick(i){
   if (locked) return;
   locked = true;
   answers[idx] = i;
-  const btn = opts.querySelector('[data-i="' + i + '"]');
-  if (btn) { btn.classList.add("picked"); ripple(btn, ev); }
-  tone(196 + i * 49 + idx * 1.6, 0.018);
-  haptic(7);
-  progress.style.width = ((idx + 1) / TOTAL * 100) + "%";
+  const b = opts.querySelector('[data-i="' + i + '"]');
+  if (b) b.classList.add("picked");
+  bar.style.width = ((idx + 1) / TOTAL * 100) + "%";
   setTimeout(() => {
     if (idx === TOTAL - 1) { finish(); return; }
-    qwrap.classList.add("leaving");
-    setTimeout(() => {
-      idx += 1;
-      renderQuestion();
-      qwrap.classList.remove("leaving");
-      qwrap.classList.add("entering");
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        qwrap.classList.remove("entering");
-      }));
-    }, 380);
-  }, 430);
+    advance();
+  }, 300);
 }
 
 opts.addEventListener("click", e => {
-  const btn = e.target.closest(".opt");
-  if (!btn) return;
-  pick(Number(btn.dataset.i), e);
+  const b = e.target.closest(".opt");
+  if (b) pick(Number(b.dataset.i));
 });
 
-backBtn.addEventListener("click", e => {
+prev.addEventListener("click", () => {
   if (locked || idx === 0) return;
-  e.preventDefault();
-  qwrap.classList.add("leaving");
+  qwrap.classList.add("out");
   setTimeout(() => {
     idx -= 1;
-    renderQuestion();
-    qwrap.classList.remove("leaving");
-    qwrap.classList.add("entering");
-    requestAnimationFrame(() => requestAnimationFrame(() => qwrap.classList.remove("entering")));
-  }, 300);
+    renderQ();
+    qwrap.classList.remove("out");
+    qwrap.classList.add("in");
+    requestAnimationFrame(() => requestAnimationFrame(() => qwrap.classList.remove("in")));
+  }, 220);
 });
 
 document.addEventListener("keydown", e => {
   if (!$("#quiz").classList.contains("on")) return;
   const k = e.key.toLowerCase();
-  const map = {"1": 0, "2": 1, "3": 2, "a": 0, "b": 1, "c": 2};
+  const map = {"1":0,"2":1,"3":2,"a":0,"b":1,"c":2};
   if (k in map) pick(map[k]);
-  if (k === "backspace" && idx > 0) backBtn.click();
 });
 
-$("#start").addEventListener("click", () => {
-  tone(146.83, 0.02);
-  haptic(9);
-  showScreen("quiz");
-  idx = 0;
-  renderQuestion();
-});
-
-/* ============ analysis ============ */
-function hash(str){
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return (h >>> 0).toString(16).toUpperCase().padStart(8, "0").slice(0, 6);
-}
-
-function buildData(){
-  const c = [0, 0, 0];
+/* ============ finish ============ */
+let METRICS = [];
+function compute(){
+  const c = [0,0,0];
   answers.forEach(a => { if (a >= 0) c[a] += 1; });
   const n = answers.filter(a => a >= 0).length || 1;
-  let ent = 0;
-  c.forEach(x => { if (x > 0) { const p = x / n; ent -= p * Math.log2(p); } });
-  const consistency = 62 + (1 - ent / Math.log2(3)) * 36;
-  const metrics = [
-    {n: "感知分辨率", v: Math.min(97, 84 + Math.round((c[1] + c[2]) / n * 12))},
-    {n: "内在边界", v: Math.min(97, 80 + Math.round(c[0] / n * 15))},
-    {n: "共情承载", v: Math.min(97, 82 + Math.round(c[1] / n * 13))},
-    {n: "独处需求", v: Math.min(97, 83 + Math.round(c[0] / n * 13))},
-    {n: "自我修复", v: Math.min(97, 78 + Math.round(c[2] / n * 18))}
+  const raw = [
+    ["感知力", 84 + Math.round((c[1] + c[2]) / n * 11)],
+    ["边界感", 80 + Math.round(c[0] / n * 14)],
+    ["共情度", 83 + Math.round(c[1] / n * 12)],
+    ["松弛度", 72 + Math.round(c[2] / n * 21)]
   ];
-  return {c: c, metrics: metrics, no: hash(answers.join("")), consistency: consistency.toFixed(1)};
+  METRICS = raw.map(([k,v]) => ({k: k, v: Math.max(70, Math.min(97, v))}));
+  return c;
 }
-
-function reportHTML(d){
-  const m = d.metrics.map(x =>
-    '<div class="metric"><div class="mrow"><span>' + x.n + '</span><em>' + x.v + '</em></div>' +
-    '<div class="bar"><i style="--w:' + x.v + '%"></i></div></div>'
-  ).join("");
-
-  return [
-    '<div class="rep-top">',
-      '<p class="kicker">Analysis Complete</p>',
-      '<h2>观测完成</h2>',
-      '<p class="lede">样本 37 / 37 · 全部回收<br>这不是分数，是一次被认真对待的自我叙述。</p>',
-      '<div class="meta">',
-        '<span>ARCHIVE NO. <b>' + d.no + '</b></span>',
-        '<span>一致性 <b>' + d.consistency + '%</b></span>',
-        '<span>读取模式 <b>低噪 / 深描</b></span>',
-      '</div>',
-    '</div>',
-
-    '<div class="flux reveal">',
-      '<p class="big">你不是一个需要被解释的问题。<br>你是一份被反复涂改、却始终没有交出原稿的手稿。</p>',
-      '<p>在 37 个瞬间里，你做出了 ' + TOTAL + ' 次选择。系统读到的不是答案，是你在每一种处境里，下意识保护自己的方式。</p>',
-      '<p>以下内容不构成诊断，也不试图修正你。它只是把你长期被误读的部分，重新读一遍。</p>',
-    '</div>',
-
-    '<div class="metrics reveal">' + m + '</div>',
-    '<p class="note reveal">注：以上为叙事化映射，不是临床量表。数字只是为了让你的感受有一个可以被看见的形状。</p>',
-
-    '<section class="chap reveal">',
-      '<div class="chap-no">01 / LOW FREQUENCY</div>',
-      '<h3>低频，不是失联</h3>',
-      '<p>你的交流频率低于人群均值。系统首先排除了「冷漠」这一解释。</p>',
-      '<p>冷漠是信号缺失。而你恰好相反：你接收到的信号太多——语气、停顿、眼神、房间里那句没有被说出口的话。当输入过载，最经济的做法，是关闭输出。</p>',
-      '<p>所以你安静、观察，偶尔用「装笨、附和、懂事」降低自己的存在感。这不是虚伪，是一套运行了很多年的自我保护协议：用最小的暴露，换最大的安全。</p>',
-      '<p>你不是没有话说。你是在说出口之前，先替对方预演了一遍：他会不会累、会不会误解、会不会因此离开。预演的成本太高，于是你把话收了回去。</p>',
-      '<div class="pull"><p>系统把这种状态标记为：<span class="hl">低频，高保真</span>。你只在信噪比足够高的连接里，才愿意打开通道。</p></div>',
-      '<p>所以，你不需要变得健谈。你需要的，是一个值得你开口的人，和一段不必解释太多的关系。</p>',
-    '</section>',
-
-    '<section class="chap reveal">',
-      '<div class="chap-no">02 / OVER-ACCOMMODATION</div>',
-      '<h3>怕添麻烦，是一种过早成熟的善良</h3>',
-      '<p>你对他人情绪的采样精度高于常人。别人还没开口，你已经读到了他语气里的疲惫、句尾的迟疑、笑容里那一点勉强。</p>',
-      '<p>于是你把自己的需求放进队列末尾。先处理别人的，再处理自己的；如果还有余力的话。</p>',
-      '<p>你害怕的不是「麻烦」这件事，是「我成为别人的负担」这个念头。这个念头如此具体，以至于你在开口求助之前，已经替对方想好了拒绝的理由。</p>',
-      '<p>系统要指出一处偏差：你把「不添麻烦」当成了爱的形式，把「被需要」当成了存在的许可。可是你从来没有要求别人这样爱你。你允许别人麻烦你，却不允许自己麻烦别人——这不是公平的交换，是你单方面给自己加上的重量。</p>',
-      '<div class="pull"><p>你的善良不需要用「不麻烦任何人」来证明。<span class="hl">你值得被照顾，不需要先证明自己值得。</span></p></div>',
-      '<p>下一次，在把需求咽回去之前，试着让它多停留三秒。你不需要立刻学会求助，只需要先承认：那个需求是合理的。</p>',
-    '</section>',
-
-    '<section class="chap reveal">',
-      '<div class="chap-no">03 / SELF-NEGATION</div>',
-      '<h3>「废纸」，是未被使用的原稿</h3>',
-      '<p>你用过这个词形容自己。系统调取了它出现的语境：深夜、反复复盘、一件小事被放大成对自己整个人的否定。</p>',
-      '<p>但「废纸」的定义是：被写满、被揉皱、被丢弃的纸。而你更像一份尚未被使用的原稿——干净、留白、还没有被世俗的笔迹覆盖。你所谓的「空」，其实是还没有被人涂改过的地方。</p>',
-      '<p>你的自我厌恶，不是事实判断，是感知分辨率过高带来的副作用。你能看见自己每一道褶皱、每一处不完美、每一个没做好的瞬间；你看得如此清楚，以至于忘了：在别人的视野里，这些根本不构成缺陷。</p>',
-      '<p>内耗的本质，是你在用极高的标准校准自己。校准不是病。过度的校准，才是消耗。</p>',
-      '<div class="pull"><p>你不需要被修复。你需要被看见——<span class="hl">包括被你自己看见</span>。</p></div>',
-      '<p>系统不建议你变得粗糙。系统只建议：把镜头转向自己的时候，偶尔调低一档。你不是一张废纸，你是一份还没有遇到对的人的稿子。</p>',
-    '</section>',
-
-    '<section class="chap reveal">',
-      '<div class="chap-no">04 / ACCESS CONTROL</div>',
-      '<h3>你的沉默，有访问权限</h3>',
-      '<p>你不是对所有人关闭。你只是设置了很高的访问门槛。</p>',
-      '<p>你会观察一个人很久：他的话是否前后一致，他的温和是否只在人前，他能不能接住一段沉默而不急着填满它。通过了，你才会交出那些藏了很久的话。</p>',
-      '<p>所以你不是「不爱说」。你是只对值得的人说。这是一种极珍贵的筛选机制，不是缺陷。</p>',
-      '<p>被你选中的人，收到的是你全部的真实——那些你不对世界展示的柔软、犹疑、破碎和认真。你知道这份真实有多重，所以你不轻易给。</p>',
-      '<div class="pull"><p>系统确认：你的珍贵，<span class="hl">不需要通过被很多人喜欢来证明</span>。被一个人真正读懂，胜过被一百个人浅浅喜欢。</p></div>',
-      '<p>也请记得，你自己也在那份「值得」的名单里。你不必通过别人的通过，才允许自己存在。</p>',
-    '</section>',
-
-    '<section class="chap reveal">',
-      '<div class="chap-no">05 / OVERFLOW</div>',
-      '<h3>眼泪，是容器的溢出</h3>',
-      '<p>你在受委屈、感到压力的时候，会悄悄掉眼泪。系统不把这件事标记为「脆弱」。</p>',
-      '<p>你的内在容器长期承载着超过额定容量的情绪：别人的、自己的、没说出口的、来不及消化的。眼泪是它唯一被允许的溢出方式。</p>',
-      '<p>你哭的时候不需要观众，也不需要被劝。你只需要一个不评判的空间，让那阵潮水自己退去。退去之后，你通常会当作什么都没发生，继续做那个说「还好」的人。</p>',
-      '<div class="pull"><p>系统在这里停顿了一下。它想让你知道：<span class="hl">那阵潮水是真实的，你的累是真实的</span>，你不需要为「撑不住」感到抱歉。</p></div>',
-      '<p>你不需要立刻好起来。允许自己有一段什么都不做、什么都不解释的时间，那不是浪费，是修复。</p>',
-    '</section>',
-
-    '<section class="epilogue reveal">',
-      '<div class="chap-no">EPILOGUE / 结语</div>',
-      '<h3>你本来就不在评分体系里</h3>',
-      '<p>你做自己，是值得的。</p>',
-      '<p>你想改变，也可以。不是变成另一个人，是把那些常年用来防御的力气，分一点回来给自己。</p>',
-      '<p>慢慢来。一天一厘米，也是最厉害的进度。</p>',
-      '<p>在 37 个瞬间里，你有 <span class="hl">' + d.c[0] + '</span> 次选择向内收束，<span class="hl">' + d.c[1] + '</span> 次选择向外承接，<span class="hl">' + d.c[2] + '</span> 次选择等待与缓释。三种选择没有高下，它们只是你在这世界上保护自己的三种姿势。</p>',
-      '<p class="final">不用急着变好。<br>慢慢来。</p>',
-      '<p class="hidden-line"><span class="sl">//</span>这份报告，其实仅你可见。</p>',
-      '<div class="rep-actions">',
-        '<button class="act" id="copyBtn">复制这份报告</button>',
-        '<button class="act" id="againBtn">重新观测</button>',
-      '</div>',
-      '<p class="colophon">PSYCHE ARCHIVE · NO. ' + d.no + '<br>未上传 · 未存储 · 只在此刻存在</p>',
-    '</section>'
-  ].join("");
-}
-
-function plainReport(d){
-  const lines = [];
-  lines.push("专属心理测试 · 观测报告");
-  lines.push("ARCHIVE NO. " + d.no + " / 一致性 " + d.consistency + "%");
-  lines.push("");
-  lines.push("你不是一个需要被解释的问题。");
-  lines.push("你是一份被反复涂改、却始终没有交出原稿的手稿。");
-  lines.push("");
-  d.metrics.forEach(x => lines.push(x.n + "：" + x.v));
-  lines.push("");
-  lines.push("01 低频，不是失联");
-  lines.push("你的交流频率低于人群均值。这不是冷漠，是输入过载后的自我保护。你只在信噪比足够高的连接里，才愿意打开通道。");
-  lines.push("");
-  lines.push("02 怕添麻烦，是一种过早成熟的善良");
-  lines.push("你把自己的需求放进队列末尾。你值得被照顾，不需要先证明自己值得。");
-  lines.push("");
-  lines.push("03 「废纸」，是未被使用的原稿");
-  lines.push("你的自我厌恶不是事实判断，是感知分辨率过高带来的副作用。你不需要被修复，你需要被看见。");
-  lines.push("");
-  lines.push("04 你的沉默，有访问权限");
-  lines.push("你不是不爱说，你是只对值得的人说。你的珍贵，不需要通过被很多人喜欢来证明。");
-  lines.push("");
-  lines.push("05 眼泪，是容器的溢出");
-  lines.push("你的累是真实的，你不需要为撑不住感到抱歉。");
-  lines.push("");
-  lines.push("你做自己，是值得的。你想改变，也可以。慢慢来，一天一厘米，也是最厉害的进度。");
-  lines.push("");
-  lines.push("不用急着变好。慢慢来。这份报告，其实仅你可见。");
-  return lines.join("\n");
-}
-
-let REPORT = null;
 
 function finish(){
-  REPORT = buildData();
-  const body = $("#repBody");
-  body.innerHTML = reportHTML(REPORT);
-  document.body.classList.add("report-mode");
-  showScreen("report");
-  window.scrollTo(0, 0);
-  const first = $$(".reveal", body).slice(0, 1);
-  first.forEach(el => el.classList.add("vis"));
-  requestAnimationFrame(() => {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (en.isIntersecting) {
-          en.target.classList.add("vis");
-          io.unobserve(en.target);
-        }
-      });
-    }, {threshold: 0.12, rootMargin: "0px 0px -6% 0px"});
-    $$(".reveal", body).forEach(el => io.observe(el));
-  });
-  const copy = $("#copyBtn");
-  if (copy) copy.addEventListener("click", async () => {
-    try {
-      const txt = plainReport(REPORT);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(txt);
-      } else {
-        const ta = document.createElement("textarea");
-        ta.value = txt;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-      }
-      copy.textContent = "已复制";
-      copy.classList.add("done");
-      tone(293.66, 0.015);
-      setTimeout(() => { copy.textContent = "复制这份报告"; copy.classList.remove("done"); }, 2600);
-    } catch (e) {
-      copy.textContent = "请长按选择文字复制";
-    }
-  });
-  const again = $("#againBtn");
-  if (again) again.addEventListener("click", () => window.location.reload());
-  tone(174.61, 0.018);
-  haptic(12);
+  compute();
+  go("loading");
+  setTimeout(() => {
+    buildResult();
+    go("result");
+    requestAnimationFrame(() => {
+      $$(".ring .vl").forEach(c => { c.style.strokeDashoffset = c.dataset.off; });
+    });
+  }, 1300);
 }
+
+function ringHTML(m){
+  const R = 42, C = 2 * Math.PI * R;
+  const off = C * (1 - m.v / 100);
+  return '<div class="ring">' +
+    '<div class="cir"><svg viewBox="0 0 100 100">' +
+      '<circle class="tr" cx="50" cy="50" r="' + R + '"></circle>' +
+      '<circle class="vl" cx="50" cy="50" r="' + R + '" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '" data-off="' + off + '"></circle>' +
+    '</svg><span class="num">' + m.v + '</span></div>' +
+    '<span class="lab">' + m.k + '</span></div>';
+}
+
+function buildResult(){
+  $("#rings").innerHTML = METRICS.map(ringHTML).join("");
+}
+
+/* ============ report ============ */
+const ICONS = {
+  moon:'<svg viewBox="0 0 32 32"><path d="M21 6a13 13 0 1 0 6 21A11 11 0 0 1 21 6Z"/></svg>',
+  key:'<svg viewBox="0 0 32 32"><circle cx="10" cy="14" r="5"/><path d="M15 14h12M23 14v5"/></svg>',
+  paper:'<svg viewBox="0 0 32 32"><path d="M8 5h11l5 5v17H8z"/><path d="M19 5v5h5"/></svg>',
+  door:'<svg viewBox="0 0 32 32"><rect x="8" y="5" width="16" height="22" rx="2"/><circle cx="20" cy="17" r="1"/></svg>',
+  drop:'<svg viewBox="0 0 32 32"><path d="M16 5c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12Z"/></svg>',
+  stack:'<svg viewBox="0 0 32 32"><path d="M6 21h20M6 15h20M6 9h14"/></svg>'
+};
+
+const CARDS = [
+  {n:"01", icon:"moon", t:"你不太说话", p:[
+    "在人群里，你通常是听的那个。别人以为你没意见。",
+    "其实你有很多话，只是在心里过了一遍，觉得哪句都不太合适。最后就算了。",
+    "这不是冷淡。是你把温柔，先给了别人的感受。"
+  ]},
+  {n:"02", icon:"key", t:"你很少麻烦别人", p:[
+    "想让朋友陪你走一段，你会先看他的表情。他今天好像很累。那就算了。",
+    "你在心里排练了很久，说出口的是「没事」。",
+    "你不是不需要。你只是太早学会，别人也有自己的事。"
+  ]},
+  {n:"03", icon:"paper", t:"你觉得自己像一张废纸", p:[
+    "你偶尔会这样想。",
+    "但废纸是被写满、揉皱、丢掉的。你只是还空着。",
+    "空着不是废。是还没有遇到值得落笔的事。",
+    "你身上那些没被磨掉的部分，很干净。"
+  ]},
+  {n:"04", icon:"door", t:"你只对一个人开门", p:[
+    "你不是对谁都沉默。你有一扇门，开得很慢。",
+    "能进来的人不多。进来了，你会把整颗心都给他。",
+    "你很少说这些。但你心里清楚。"
+  ]},
+  {n:"05", icon:"drop", t:"你哭的时候不出声", p:[
+    "一点委屈，一点压力，就够了。",
+    "你会找个没人的地方。哭完洗把脸，确认看不出来。然后继续做那个「还好」的人。",
+    "你的眼泪不是脆弱。是心里装的东西，太满了。"
+  ]},
+  {n:"06", icon:"stack", t:"累，是很多小事叠起来的", p:[
+    "你一天里做的决定，比你以为的多。这句话要不要说，这个表情要不要收，这个人今天是不是不太高兴。",
+    "每一件都很小。加起来，很重。",
+    "你不用急着变好。如果有一天你想改变，希望是因为你心疼自己，不是因为你不喜欢自己。"
+  ]}
+];
+
+let reportBuilt = false;
+function buildReport(){
+  if (reportBuilt) return;
+  reportBuilt = true;
+  const feed = $("#feed");
+  let html = CARDS.map(c =>
+    '<article class="card"><div class="card-inner">' +
+      '<div class="card-top"><span class="num">' + c.n + '</span>' + ICONS[c.icon] + '</div>' +
+      '<h3>' + c.t + '</h3>' +
+      c.p.map(x => '<p>' + x + '</p>').join("") +
+    '</div></article>'
+  ).join("");
+
+  html += '<article class="card final-card"><div class="card-inner">' +
+    '<p class="big">你做自己，是值得的。</p>' +
+    '<p class="small">想改，也可以。<br>不是变成另一个人，是把用来防备的力气，分一点给自己。</p>' +
+    '<p class="small">你不用变得开朗。<br>不用变得不敏感。<br>不用把「没事」换成「我有事」。</p>' +
+    '<p class="small">你可以慢慢来。<br>一天一厘米，也是最厉害的。</p>' +
+    '<p class="hidden-note">这份报告，其实仅你可见。</p>' +
+    '<button class="secret" id="secret">（这里好像还有点冷）</button>' +
+  '</div></article>';
+
+  feed.innerHTML = html;
+
+  const pager = $("#pager");
+  pager.innerHTML = Array.from({length: CARDS.length + 1}, () => "<i></i>").join("");
+  pager.children[0].classList.add("on");
+
+  feed.addEventListener("scroll", () => {
+    const i = Math.min(CARDS.length, Math.round(feed.scrollTop / feed.clientHeight));
+    Array.from(pager.children).forEach((d,j) => d.classList.toggle("on", j === i));
+  }, {passive:true});
+
+  $("#secret").addEventListener("click", () => {
+    $("#gate").classList.add("on");
+  });
+}
+
+$("#toReport").addEventListener("click", () => {
+  buildReport();
+  go("report");
+  $("#feed").scrollTop = 0;
+});
+
+$("#backResult").addEventListener("click", () => go("result"));
+$("#restart").addEventListener("click", () => location.reload());
+
+/* ============ gate ============ */
+$("#gateClose").addEventListener("click", () => $("#gate").classList.remove("on"));
+$("#gateOpen").addEventListener("click", () => {
+  $("#gate").classList.remove("on");
+  $("#game").classList.add("on");
+  startGame();
+});
+
+/* ============ game ============ */
+const SCENES = {
+  start: {
+    text:"凌晨 1:47。\n你在灯塔值班。\n海面很黑，像一块还没加载出来的屏幕。\n收音机在放一首听不清的歌。\n\n门口站着一个男人。灰外套，手里拎着便利店的袋子。\n他不说话。",
+    choices:[
+      {t:"假装在看值班表", say:"你低头翻值班表。\n纸上的字一个也看不进去。\n\n过了一会儿，门口没人了。\n门把手上挂着一个袋子。\n里面是关东煮，萝卜还是热的。\n纸条上写：不用还。", next:"radio"},
+      {t:"问他找谁", say:"你问他找谁。\n他说：找一盏不太亮的灯。\n\n你让他进来。\n他坐在楼梯口，安静得像一件被脱下来的外套。", next:"radio"},
+      {t:"把灯调亮一点", say:"你把灯塔的灯调亮。\n海面亮了一下。\n\n他抬手挡了挡眼睛，说：\n太亮了。她会睡不着。", next:"radio"}
+    ]
+  },
+  radio: {
+    text:"收音机突然清晰了一秒：\n『今晚海域有轻度忧郁，请值班员注意保暖。』\n\n然后又开始放那首听不清的歌。",
+    choices:[
+      {t:"拍它两下", say:"你拍了它两下。\n它不响了。\n\n安静得能听见海在翻身。", next:"gull"},
+      {t:"换个频道", say:"你调到一个全是雨声的频道。\n\n男人说：这个好。", next:"gull"},
+      {t:"跟着哼", say:"你跟着哼。\n哼错了调。\n\n他笑了一下，很轻，像很久没笑过。", next:"gull"}
+    ]
+  },
+  gull: {
+    text:"一只海鸥从窗户飞进来，叼走了你的拖鞋。\n它留下一张字条：\n『借一下，明天还。』\n\n字写得很丑。",
+    choices:[
+      {t:"追出去", say:"你追出去。\n海鸥站在栏杆上，把拖鞋还给你，还多给了一颗糖。\n\n糖纸是旧的，像放了很久。", next:"light"},
+      {t:"算了", say:"你光着一只脚继续值班。\n\n男人把鞋推过来，说：\n我穿袜子就行。", next:"light"},
+      {t:"给它写回信", say:"你写：记得还。\n\n海鸥叼走字条，再也没回来。\n但拖鞋回来了，放在窗台上。", next:"light"}
+    ]
+  },
+  light: {
+    text:"男人问你：\n\n『如果一盏灯只能照一个人，你照谁？』",
+    choices:[
+      {t:"照海面", say:"他说：嗯。海上有船。", next:"bulb"},
+      {t:"照自己", say:"他看了你一会儿，说：应该的。", next:"bulb"},
+      {t:"照他", say:"他低下头，说：\n我不用。我习惯了黑。", next:"bulb"}
+    ]
+  },
+  bulb: {
+    text:"灯塔的灯泡突然说：\n『我今天不想亮了。』\n\n它最近在闹情绪。",
+    choices:[
+      {t:"哄它", say:"它亮了一下，又暗了。\n说：再五分钟。", next:"leave"},
+      {t:"换备用灯泡", say:"备用灯泡也不亮。\n它说：我们商量好的。", next:"leave"},
+      {t:"点一根蜡烛", say:"你点了一根蜡烛。\n\n男人说：这个可以。\n她怕黑，但不怕蜡烛。", next:"leave"}
+    ]
+  },
+  leave: {
+    text:"男人站起来，说：我该走了。\n\n他留下一个信封，和一个很轻的晚安。",
+    choices:[
+      {t:"送他到门口", say:"门外只有风。\n\n信封上写着你的名字，\n字迹和他留的纸条一样。", next:"end"},
+      {t:"问他的名字", say:"他已经走进雾里。\n\n你听见他说：下次吧。", next:"end"},
+      {t:"打开信封", say:"里面没有信。\n\n只有一张券，和一行字：\n有效期很长，别急。", next:"end"}
+    ]
+  }
+};
+
+const GIFT_URL = ""; // 团购券链接，之后填这里
+let typer = null;
+let curScene = null;
+
+const sceneText = $("#sceneText");
+const choices = $("#choices");
+
+sceneText.addEventListener("click", () => {
+  if (sceneText._skip) sceneText._skip();
+});
+
+function typeInto(el, text, done){
+  if (typer) clearInterval(typer);
+  el.innerHTML = "";
+  const span = document.createElement("span");
+  const cursor = document.createElement("span");
+  cursor.className = "cursor";
+  el.appendChild(span);
+  el.appendChild(cursor);
+  let i = 0, finished = false;
+  function finish(){
+    if (finished) return;
+    finished = true;
+    clearInterval(typer);
+    typer = null;
+    span.textContent = text;
+    cursor.remove();
+    el._skip = null;
+    if (done) done();
+  }
+  el._skip = finish;
+  typer = setInterval(() => {
+    i += 1;
+    span.textContent = text.slice(0, i);
+    if (i >= text.length) finish();
+  }, 22);
+}
+
+function startGame(){
+  sceneText.textContent = "";
+  choices.innerHTML = "";
+  showScene("start");
+}
+
+function showScene(key){
+  curScene = key;
+  sceneText.style.display = "";
+  choices.style.marginTop = "";
+  const s = SCENES[key];
+  choices.style.display = "none";
+  choices.innerHTML = "";
+  typeInto(sceneText, s.text, () => {
+    choices.innerHTML = s.choices.map((c,i) =>
+      '<button class="choice" data-i="' + i + '">' + esc(c.t) + '</button>'
+    ).join("");
+    choices.style.display = "flex";
+  });
+}
+
+choices.addEventListener("click", e => {
+  const b = e.target.closest(".choice");
+  if (!b) return;
+  const cur = SCENES[curScene];
+  if (!cur) return;
+  const c = cur.choices[Number(b.dataset.i)];
+  if (!c) return;
+  choices.style.display = "none";
+  choices.innerHTML = "";
+  typeInto(sceneText, c.say, () => {
+    const cont = document.createElement("button");
+    cont.className = "continue";
+    cont.textContent = "继续 →";
+    cont.addEventListener("click", () => {
+      if (c.next === "end") showReward();
+      else showScene(c.next);
+    });
+    choices.innerHTML = "";
+    choices.appendChild(cont);
+    choices.style.display = "flex";
+  });
+});
+
+function showReward(){
+  curScene = null;
+  if (typer) { clearInterval(typer); typer = null; }
+  sceneText.style.display = "none";
+  choices.style.display = "none";
+  choices.innerHTML = '<div class="reward">' +
+    '<p class="ending">值班结束。天快亮了。<br>你在值班表上写：今晚没有发生什么。<br><span>（除了一个男人，一只海鸥，和一颗不想亮的灯泡。）</span></p>' +
+    '<p class="eyebrow">通关奖励</p>' +
+    '<h3>给芝士片</h3>' +
+    '<p>辛苦啦。<br>最近有点累了吧。<br>我其实都看见啦。</p>' +
+    '<p>慢慢来。<br>我会像灯塔一样照着你。<br>害怕的时候、天黑的时候，别担心。<br>回头看看，我就在那儿站着。</p>' +
+    '<p class="kaomoji">( ˘ω˘ )</p>' +
+    '<button class="btn" id="claim">收下</button>' +
+    '<p class="after" id="after">券还在路上，之后发给你。</p>' +
+  '</div>';
+  choices.style.display = "flex";
+  choices.style.marginTop = "0";
+  const claim = document.getElementById("claim");
+  claim.addEventListener("click", () => {
+    if (GIFT_URL) { location.href = GIFT_URL; return; }
+    claim.textContent = "已收下";
+    claim.disabled = true;
+    claim.style.opacity = ".55";
+    document.getElementById("after").textContent = "券之后发给你。";
+  });
+}
+
+document.getElementById("gameClose").addEventListener("click", () => {
+  document.getElementById("game").classList.remove("on");
+  if (typer) { clearInterval(typer); typer = null; }
+});
+
+})();
 </script>
 </body>
 </html>
